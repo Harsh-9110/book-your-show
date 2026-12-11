@@ -1,0 +1,37 @@
+Real PostgreSQL ready on localhost:5433 (development and test databases). Ctrl+C to stop.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend@1.0.0 test
+> jest --runInBand --coverage --coverage=false
+
+FAIL test/seed.test.ts
+  ● Test suite failed to run
+
+    [96mtest/seed.test.ts[0m:[93m1[0m:[93m24[0m - [91merror[0m[90m TS2307: [0mCannot find module '../src/services/seed' or its corresponding type declarations.
+
+    [7m1[0m import {seedDemo} from '../src/services/seed';
+    [7m [0m [91m                       ~~~~~~~~~~~~~~~~~~~~~~[0m
+
+PASS test/security.test.ts
+PASS test/auth.test.ts
+PASS test/smart-search.test.ts
+PASS test/bookings.test.ts
+PASS test/events.test.ts
+PASS test/concurrency.test.ts
+PASS test/search.test.ts
+PASS test/operations.test.ts
+PASS test/access.test.ts
+PASS test/gemini.test.ts
+
+Test Suites: 1 failed, 10 passed, 11 total
+Tests:       79 passed, 79 total
+Snapshots:   0 total
+Time:        3.488 s, estimated 4 s
+Ran all test suites.
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /workspace/scratch/969c0570e0ac/backend
+npm error workspace backend@1.0.0
+npm error location /workspace/scratch/969c0570e0ac/backend
+npm error command failed
+npm error command sh -c jest --runInBand --coverage --coverage=false
