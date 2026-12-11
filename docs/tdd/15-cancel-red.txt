@@ -1,0 +1,59 @@
+Real PostgreSQL ready on localhost:5433 (development and test databases). Ctrl+C to stop.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend@1.0.0 test
+> jest --runInBand --coverage --coverage=false
+
+FAIL test/bookings.test.ts
+  ● cancels a booking and returns its seats exactly once
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      32 | it('cancels a booking and returns its seats exactly once',async()=>{
+      33 |   const {token}=await actor();const event=await fixture();const b=await api.post(`/api/events/${event.id}/book`).set(auth(token)).send({tickets:2});
+    > 34 |   const cancel=await api.post(`/api/bookings/${b.body.id}/cancel`).set(auth(token));expect(cancel.status).toBe(200);expect(cancel.body.status).toBe('CANCELLED');
+         |                                                                                                           ^
+      35 |   expect((await db.event.findUniqueOrThrow({where:{id:event.id}})).seatsAvailable).toBe(5);
+      36 |   expect((await api.post(`/api/bookings/${b.body.id}/cancel`).set(auth(token))).status).toBe(409);
+      37 |   expect((await db.event.findUniqueOrThrow({where:{id:event.id}})).seatsAvailable).toBe(5);
+
+      at Object.<anonymous> (test/bookings.test.ts:34:107)
+
+  ● rejects cancellation by another user or after the event starts
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 404
+
+      39 | it('rejects cancellation by another user or after the event starts',async()=>{
+      40 |   const a=await actor();const b=await actor();const e=await fixture();const booking=await api.post(`/api/events/${e.id}/book`).set(auth(a.token)).send({tickets:1});
+    > 41 |   expect((await api.post(`/api/bookings/${booking.body.id}/cancel`).set(auth(b.token))).status).toBe(403);
+         |                                                                                                 ^
+      42 |   const timed=createApp({clock:{now:()=>new Date('2035-01-10')}});
+      43 |   expect((await request(timed).post(`/api/bookings/${booking.body.id}/cancel`).set(auth(a.token))).status).toBe(409);
+      44 |   expect((await api.post('/api/bookings/missing/cancel').set(auth(a.token))).status).toBe(404);
+
+      at Object.<anonymous> (test/bookings.test.ts:41:97)
+
+PASS test/auth.test.ts
+PASS test/search.test.ts
+PASS test/security.test.ts
+PASS test/events.test.ts
+PASS test/access.test.ts
+
+Test Suites: 1 failed, 5 passed, 6 total
+Tests:       2 failed, 60 passed, 62 total
+Snapshots:   0 total
+Time:        2.402 s, estimated 4 s
+Ran all test suites.
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /workspace/scratch/969c0570e0ac/backend
+npm error workspace backend@1.0.0
+npm error location /workspace/scratch/969c0570e0ac/backend
+npm error command failed
+npm error command sh -c jest --runInBand --coverage --coverage=false

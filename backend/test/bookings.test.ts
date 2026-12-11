@@ -29,3 +29,18 @@ it('lists only the signed-in users bookings with event details',async()=>{
   await api.post(`/api/events/${e.id}/book`).set(auth(b.token)).send({tickets:2});
   const r=await api.get('/api/bookings/me').set(auth(a.token));expect(r.status).toBe(200);expect(r.body).toHaveLength(1);expect(r.body[0].userId).toBe(a.user.id);expect(r.body[0].event.name).toBe('Campus live');
 });
+it('cancels a booking and returns its seats exactly once',async()=>{
+  const {token}=await actor();const event=await fixture();const b=await api.post(`/api/events/${event.id}/book`).set(auth(token)).send({tickets:2});
+  const cancel=await api.post(`/api/bookings/${b.body.id}/cancel`).set(auth(token));expect(cancel.status).toBe(200);expect(cancel.body.status).toBe('CANCELLED');
+  expect((await db.event.findUniqueOrThrow({where:{id:event.id}})).seatsAvailable).toBe(5);
+  expect((await api.post(`/api/bookings/${b.body.id}/cancel`).set(auth(token))).status).toBe(409);
+  expect((await db.event.findUniqueOrThrow({where:{id:event.id}})).seatsAvailable).toBe(5);
+});
+it('rejects cancellation by another user or after the event starts',async()=>{
+  const a=await actor();const b=await actor();const e=await fixture();const booking=await api.post(`/api/events/${e.id}/book`).set(auth(a.token)).send({tickets:1});
+  expect((await api.post(`/api/bookings/${booking.body.id}/cancel`).set(auth(b.token))).status).toBe(403);
+  const timed=createApp({clock:{now:()=>new Date('2035-01-10')}});
+  expect((await request(timed).post(`/api/bookings/${booking.body.id}/cancel`).set(auth(a.token))).status).toBe(409);
+  expect((await api.post('/api/bookings/missing/cancel').set(auth(a.token))).status).toBe(404);
+  expect((await db.event.findUniqueOrThrow({where:{id:e.id}})).seatsAvailable).toBe(4);
+});
