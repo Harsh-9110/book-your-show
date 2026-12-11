@@ -1,0 +1,24 @@
+Real PostgreSQL ready on localhost:5433 (development and test databases). Ctrl+C to stop.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend@1.0.0 test
+> jest --runInBand --coverage --coverage=false
+
+PASS test/auth.test.ts
+  registration
+    ✓ creates a student and returns a one-hour token without exposing their password (110 ms)
+  registration validation
+    ✓ rejects invalid credentials and admin self-registration: {"name":"","email":"bad","password":"short"} (4 ms)
+    ✓ rejects invalid credentials and admin self-registration: {"name":"Harsh","email":"h@example.com","password":"alllowercase"} (1 ms)
+    ✓ rejects invalid credentials and admin self-registration: {"name":"Harsh","email":"h@example.com","password":"Student123!","role":"ADMIN"} (1 ms)
+    ✓ normalizes emails and rejects duplicates clearly (60 ms)
+  login
+    ✓ authenticates a stored hash and issues a token lasting exactly one hour (119 ms)
+    ✓ does not reveal whether missing@example.com exists (8 ms)
+    ✓ does not reveal whether wrong-password@example.com exists (57 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       8 passed, 8 total
+Snapshots:   0 total
+Time:        2.007 s
+Ran all test suites.
