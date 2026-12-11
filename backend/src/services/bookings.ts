@@ -1,3 +1,4 @@
+import {publicEvent} from './events';
 import {z} from 'zod';
 import {AppError} from '../errors';
 import {Booking} from '@prisma/client';
@@ -7,6 +8,7 @@ import {Clock} from '../clock';
 export const publicBooking=({unitPricePaise,totalPaise,...booking}:Booking)=>({...booking,unitPrice:unitPricePaise/100,totalPrice:Number(totalPaise)/100});
 export class BookingService {
   constructor(private bookings:BookingRepository,private events:EventRepository,private clock:Clock){}
+  async list(userId:string){return (await this.bookings.list(userId)).map(b=>({...publicBooking(b),event:publicEvent(b.event)}));}
   async book(eventId:string,userId:string,raw:unknown){
     const input=z.object({tickets:z.number().int().min(1).max(1000000)}).strict().parse(raw);
     const event=await this.events.get(eventId);

@@ -1,7 +1,8 @@
 import {Booking,Event} from '@prisma/client';
 import {db} from './database';
-export interface BookingRepository {book(event:Event,userId:string,tickets:number,now:Date):Promise<Booking>;}
+export interface BookingRepository {list(userId:string):Promise<(Booking & {event:Event})[]>;book(event:Event,userId:string,tickets:number,now:Date):Promise<Booking>;}
 export class PrismaBookings implements BookingRepository {
+  list(userId:string){return db.booking.findMany({where:{userId},include:{event:true},orderBy:{createdAt:"desc"}});}
   async book(event:Event,userId:string,tickets:number,now:Date){
     return db.$transaction(async tx=>{
       await tx.event.update({where:{id:event.id},data:{seatsAvailable:{decrement:tickets}}});
