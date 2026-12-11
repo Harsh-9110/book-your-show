@@ -1,0 +1,1539 @@
+Real PostgreSQL ready on localhost:5433 (development and test databases). Ctrl+C to stop.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> book-your-show@1.0.0 screenshots
+> node scripts/screenshots.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:84) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:97) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:119) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:150) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 e2e/journey.spec.ts:5:25 › real booking journey and accessibility: desktop-light (2.8s)
+(node:297) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 e2e/journey.spec.ts:5:25 › real booking journey and accessibility: desktop-dark (2.4s)
+(node:429) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 e2e/journey.spec.ts:5:25 › real booking journey and accessibility: mobile-light (1.9s)
+(node:559) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  4 e2e/journey.spec.ts:5:25 › real booking journey and accessibility: mobile-dark (1.9s)
+
+
+  1) e2e/journey.spec.ts:5:25 › real booking journey and accessibility: desktop-light ──────────────
+
+    Error: desktop-light explore accessibility
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 344
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure ARIA attributes are not prohibited for an element's role",
+    +     "help": "Elements must only use permitted ARIA attributes",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=playwright",
+    +     "id": "aria-prohibited-attr",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"5 seats available\"><div style=\"width: 87.5%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(1) > .event-content > .seat-track[aria-label=\"5 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"80 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(2) > .event-content > .seat-track[aria-label=\"80 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"120 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(3) > .event-content > .seat-track[aria-label=\"120 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"0 seats available\"><div style=\"width: 100%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(4) > .event-content > .seat-track[aria-label=\"0 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"240 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(5) > .event-content > .seat-track[aria-label=\"240 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"5 seats available\"><div style=\"width: 87.5%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(6) > .event-content > .seat-track[aria-label=\"5 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"80 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(7) > .event-content > .seat-track[aria-label=\"80 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"120 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(8) > .event-content > .seat-track[aria-label=\"120 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"0 seats available\"><div style=\"width: 100%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(9) > .event-content > .seat-track[aria-label=\"0 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"240 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(10) > .event-content > .seat-track[aria-label=\"240 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"5 seats available\"><div style=\"width: 87.5%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(11) > .event-content > .seat-track[aria-label=\"5 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"80 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(12) > .event-content > .seat-track[aria-label=\"80 seats available\"]",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.aria",
+    +       "wcag2a",
+    +       "wcag412",
+    +       "EN-301-549",
+    +       "EN-9.4.1.2",
+    +       "RGAAv4",
+    +       "RGAA-7.1.1",
+    +     ],
+    +   },
+    + ]
+
+      13 |   await mkdir('docs/results',{recursive:true});await writeFile(`docs/results/accessibility-${mode.name}.json`,JSON.stringify(checks,null,2));
+      14 |   if(process.env.CAPTURE_SCREENSHOTS==='1'){await mkdir('docs/screenshots',{recursive:true});await page.screenshot({path:`docs/screenshots/${mode.name}-${name}.png`,fullPage:true,animations:'disabled'});}
+    > 15 |   expect(result.violations,`${mode.name} ${name} accessibility`).toEqual([]);
+         |                                                                  ^
+      16 |  }
+      17 |  await page.goto('/');await capture('landing');
+      18 |  await page.getByRole('link',{name:'Find your next moment'}).click();await capture('login');
+        at capture (/workspace/scratch/969c0570e0ac/e2e/journey.spec.ts:15:66)
+        at /workspace/scratch/969c0570e0ac/e2e/journey.spec.ts:20:157
+
+    Error Context: test-results/journey-real-booking-journey-and-accessibility-desktop-light/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-real-booking-journey-and-accessibility-desktop-light/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-real-booking-journey-and-accessibility-desktop-light/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) e2e/journey.spec.ts:5:25 › real booking journey and accessibility: desktop-dark ───────────────
+
+    Error: desktop-dark explore accessibility
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 344
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure ARIA attributes are not prohibited for an element's role",
+    +     "help": "Elements must only use permitted ARIA attributes",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=playwright",
+    +     "id": "aria-prohibited-attr",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"5 seats available\"><div style=\"width: 87.5%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(1) > .event-content > .seat-track[aria-label=\"5 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"80 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(2) > .event-content > .seat-track[aria-label=\"80 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"120 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(3) > .event-content > .seat-track[aria-label=\"120 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"0 seats available\"><div style=\"width: 100%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(4) > .event-content > .seat-track[aria-label=\"0 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"240 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(5) > .event-content > .seat-track[aria-label=\"240 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"5 seats available\"><div style=\"width: 87.5%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(6) > .event-content > .seat-track[aria-label=\"5 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"80 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(7) > .event-content > .seat-track[aria-label=\"80 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"120 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(8) > .event-content > .seat-track[aria-label=\"120 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"0 seats available\"><div style=\"width: 100%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(9) > .event-content > .seat-track[aria-label=\"0 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"240 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(10) > .event-content > .seat-track[aria-label=\"240 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"5 seats available\"><div style=\"width: 87.5%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(11) > .event-content > .seat-track[aria-label=\"5 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"80 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(12) > .event-content > .seat-track[aria-label=\"80 seats available\"]",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.aria",
+    +       "wcag2a",
+    +       "wcag412",
+    +       "EN-301-549",
+    +       "EN-9.4.1.2",
+    +       "RGAAv4",
+    +       "RGAA-7.1.1",
+    +     ],
+    +   },
+    + ]
+
+      13 |   await mkdir('docs/results',{recursive:true});await writeFile(`docs/results/accessibility-${mode.name}.json`,JSON.stringify(checks,null,2));
+      14 |   if(process.env.CAPTURE_SCREENSHOTS==='1'){await mkdir('docs/screenshots',{recursive:true});await page.screenshot({path:`docs/screenshots/${mode.name}-${name}.png`,fullPage:true,animations:'disabled'});}
+    > 15 |   expect(result.violations,`${mode.name} ${name} accessibility`).toEqual([]);
+         |                                                                  ^
+      16 |  }
+      17 |  await page.goto('/');await capture('landing');
+      18 |  await page.getByRole('link',{name:'Find your next moment'}).click();await capture('login');
+        at capture (/workspace/scratch/969c0570e0ac/e2e/journey.spec.ts:15:66)
+        at /workspace/scratch/969c0570e0ac/e2e/journey.spec.ts:20:157
+
+    Error Context: test-results/journey-real-booking-journey-and-accessibility-desktop-dark/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-real-booking-journey-and-accessibility-desktop-dark/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-real-booking-journey-and-accessibility-desktop-dark/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) e2e/journey.spec.ts:5:25 › real booking journey and accessibility: mobile-light ───────────────
+
+    Error: mobile-light explore accessibility
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 344
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure ARIA attributes are not prohibited for an element's role",
+    +     "help": "Elements must only use permitted ARIA attributes",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=playwright",
+    +     "id": "aria-prohibited-attr",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"5 seats available\"><div style=\"width: 87.5%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(1) > .event-content > .seat-track[aria-label=\"5 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"80 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(2) > .event-content > .seat-track[aria-label=\"80 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"120 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(3) > .event-content > .seat-track[aria-label=\"120 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"0 seats available\"><div style=\"width: 100%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(4) > .event-content > .seat-track[aria-label=\"0 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"240 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(5) > .event-content > .seat-track[aria-label=\"240 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"5 seats available\"><div style=\"width: 87.5%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(6) > .event-content > .seat-track[aria-label=\"5 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"80 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(7) > .event-content > .seat-track[aria-label=\"80 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"120 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(8) > .event-content > .seat-track[aria-label=\"120 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"0 seats available\"><div style=\"width: 100%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(9) > .event-content > .seat-track[aria-label=\"0 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"240 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(10) > .event-content > .seat-track[aria-label=\"240 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"5 seats available\"><div style=\"width: 87.5%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(11) > .event-content > .seat-track[aria-label=\"5 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"80 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(12) > .event-content > .seat-track[aria-label=\"80 seats available\"]",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.aria",
+    +       "wcag2a",
+    +       "wcag412",
+    +       "EN-301-549",
+    +       "EN-9.4.1.2",
+    +       "RGAAv4",
+    +       "RGAA-7.1.1",
+    +     ],
+    +   },
+    + ]
+
+      13 |   await mkdir('docs/results',{recursive:true});await writeFile(`docs/results/accessibility-${mode.name}.json`,JSON.stringify(checks,null,2));
+      14 |   if(process.env.CAPTURE_SCREENSHOTS==='1'){await mkdir('docs/screenshots',{recursive:true});await page.screenshot({path:`docs/screenshots/${mode.name}-${name}.png`,fullPage:true,animations:'disabled'});}
+    > 15 |   expect(result.violations,`${mode.name} ${name} accessibility`).toEqual([]);
+         |                                                                  ^
+      16 |  }
+      17 |  await page.goto('/');await capture('landing');
+      18 |  await page.getByRole('link',{name:'Find your next moment'}).click();await capture('login');
+        at capture (/workspace/scratch/969c0570e0ac/e2e/journey.spec.ts:15:66)
+        at /workspace/scratch/969c0570e0ac/e2e/journey.spec.ts:20:157
+
+    Error Context: test-results/journey-real-booking-journey-and-accessibility-mobile-light/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-real-booking-journey-and-accessibility-mobile-light/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-real-booking-journey-and-accessibility-mobile-light/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) e2e/journey.spec.ts:5:25 › real booking journey and accessibility: mobile-dark ────────────────
+
+    Error: mobile-dark explore accessibility
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 344
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure ARIA attributes are not prohibited for an element's role",
+    +     "help": "Elements must only use permitted ARIA attributes",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=playwright",
+    +     "id": "aria-prohibited-attr",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"5 seats available\"><div style=\"width: 87.5%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(1) > .event-content > .seat-track[aria-label=\"5 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"80 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(2) > .event-content > .seat-track[aria-label=\"80 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"120 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(3) > .event-content > .seat-track[aria-label=\"120 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"0 seats available\"><div style=\"width: 100%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(4) > .event-content > .seat-track[aria-label=\"0 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"240 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(5) > .event-content > .seat-track[aria-label=\"240 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"5 seats available\"><div style=\"width: 87.5%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(6) > .event-content > .seat-track[aria-label=\"5 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"80 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(7) > .event-content > .seat-track[aria-label=\"80 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"120 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(8) > .event-content > .seat-track[aria-label=\"120 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"0 seats available\"><div style=\"width: 100%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(9) > .event-content > .seat-track[aria-label=\"0 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"240 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(10) > .event-content > .seat-track[aria-label=\"240 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"5 seats available\"><div style=\"width: 87.5%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(11) > .event-content > .seat-track[aria-label=\"5 seats available\"]",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [],
+    +         "failureSummary": "Fix all of the following:
+    +   aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +         "html": "<div class=\"seat-track\" aria-label=\"80 seats available\"><div style=\"width: 0%;\"></div></div>",
+    +         "impact": "serious",
+    +         "none": Array [
+    +           Object {
+    +             "data": Object {
+    +               "messageKey": "noRoleSingular",
+    +               "nodeName": "div",
+    +               "prohibited": Array [
+    +                 "aria-label",
+    +               ],
+    +               "role": null,
+    +             },
+    +             "id": "aria-prohibited-attr",
+    +             "impact": "serious",
+    +             "message": "aria-label attribute cannot be used on \"div\" elements with no valid role attribute.",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "target": Array [
+    +           "article:nth-child(12) > .event-content > .seat-track[aria-label=\"80 seats available\"]",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.aria",
+    +       "wcag2a",
+    +       "wcag412",
+    +       "EN-301-549",
+    +       "EN-9.4.1.2",
+    +       "RGAAv4",
+    +       "RGAA-7.1.1",
+    +     ],
+    +   },
+    + ]
+
+      13 |   await mkdir('docs/results',{recursive:true});await writeFile(`docs/results/accessibility-${mode.name}.json`,JSON.stringify(checks,null,2));
+      14 |   if(process.env.CAPTURE_SCREENSHOTS==='1'){await mkdir('docs/screenshots',{recursive:true});await page.screenshot({path:`docs/screenshots/${mode.name}-${name}.png`,fullPage:true,animations:'disabled'});}
+    > 15 |   expect(result.violations,`${mode.name} ${name} accessibility`).toEqual([]);
+         |                                                                  ^
+      16 |  }
+      17 |  await page.goto('/');await capture('landing');
+      18 |  await page.getByRole('link',{name:'Find your next moment'}).click();await capture('login');
+        at capture (/workspace/scratch/969c0570e0ac/e2e/journey.spec.ts:15:66)
+        at /workspace/scratch/969c0570e0ac/e2e/journey.spec.ts:20:157
+
+    Error Context: test-results/journey-real-booking-journey-and-accessibility-mobile-dark/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-real-booking-journey-and-accessibility-mobile-dark/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-real-booking-journey-and-accessibility-mobile-dark/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    e2e/journey.spec.ts:5:25 › real booking journey and accessibility: desktop-light ───────────────
+    e2e/journey.spec.ts:5:25 › real booking journey and accessibility: desktop-dark ────────────────
+    e2e/journey.spec.ts:5:25 › real booking journey and accessibility: mobile-light ────────────────
+    e2e/journey.spec.ts:5:25 › real booking journey and accessibility: mobile-dark ─────────────────
