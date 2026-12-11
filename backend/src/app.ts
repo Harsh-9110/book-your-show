@@ -1,3 +1,4 @@
+import {GeminiClient} from './repositories/gemini';
 import {AiClient,SmartSearchService} from './services/smart-search';
 import {PrismaBookings} from './repositories/bookings';
 import {BookingService} from './services/bookings';
@@ -31,7 +32,7 @@ export function createApp(options:{clock?:Clock;ai?:AiClient}={}) {
   app.post(['/api/events','/api/events/:id/add-seats'],adminOnly);
   app.put('/api/events/:id',adminOnly);
   app.delete('/api/events/:id',adminOnly);
-  app.use('/api/events',eventRoutes(new EventController(new EventService(new PrismaEvents()),new SearchService(new PrismaEvents(),options.clock ?? systemClock),new SmartSearchService(options.ai ?? {parse:async()=>{throw new Error('AI is not configured');}},new SearchService(new PrismaEvents(),options.clock ?? systemClock),options.clock ?? systemClock))));
+  app.use('/api/events',eventRoutes(new EventController(new EventService(new PrismaEvents()),new SearchService(new PrismaEvents(),options.clock ?? systemClock),new SmartSearchService(options.ai ?? new GeminiClient(),new SearchService(new PrismaEvents(),options.clock ?? systemClock),options.clock ?? systemClock))));
   app.use('/api',bookingRoutes(new BookingController(new BookingService(new PrismaBookings(),new PrismaEvents(),options.clock ?? systemClock))));
   app.use(errors);
   return app;
