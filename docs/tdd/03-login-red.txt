@@ -1,0 +1,82 @@
+Real PostgreSQL ready on localhost:5433 (development and test databases). Ctrl+C to stop.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend@1.0.0 test
+> jest --runInBand --coverage --coverage=false
+
+FAIL test/auth.test.ts
+  registration
+    ✓ creates a student and returns a one-hour token without exposing their password (113 ms)
+  registration validation
+    ✓ rejects invalid credentials and admin self-registration: {"name":"","email":"bad","password":"short"} (4 ms)
+    ✓ rejects invalid credentials and admin self-registration: {"name":"Harsh","email":"h@example.com","password":"alllowercase"} (2 ms)
+    ✓ rejects invalid credentials and admin self-registration: {"name":"Harsh","email":"h@example.com","password":"Student123!","role":"ADMIN"} (2 ms)
+    ✓ normalizes emails and rejects duplicates clearly (60 ms)
+  login
+    ✕ authenticates a stored hash and issues a token lasting exactly one hour (60 ms)
+    ✕ does not reveal whether missing@example.com exists (58 ms)
+    ✕ does not reveal whether wrong-password@example.com exists (3 ms)
+
+  ● login › authenticates a stored hash and issues a token lasting exactly one hour
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      37 |     await request(app).post('/api/auth/register').send({name:'Harsh',email,password:'Student123!'});
+      38 |     const r=await request(app).post('/api/auth/login').send({email,password:'Student123!'});
+    > 39 |     expect(r.status).toBe(200);
+         |                      ^
+      40 |     const decoded=jwt.verify(r.body.token,process.env.JWT_SECRET!) as jwt.JwtPayload;
+      41 |     expect(decoded.exp!-decoded.iat!).toBe(3600);
+      42 |     expect(r.body.user.passwordHash).toBeUndefined();
+
+      at Object.<anonymous> (test/auth.test.ts:39:22)
+
+  ● login › does not reveal whether missing@example.com exists
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 404
+
+      45 |     await request(app).post('/api/auth/register').send({name:'Harsh',email:'wrong-password@example.com',password:'Student123!'});
+      46 |     const r=await request(app).post('/api/auth/login').send({email,password:'Wrong123!'});
+    > 47 |     expect(r.status).toBe(401);
+         |                      ^
+      48 |     expect(r.body.error.message).toBe('Email or password is incorrect. Please try again.');
+      49 |   });
+      50 | });
+
+      at test/auth.test.ts:47:22
+
+  ● login › does not reveal whether wrong-password@example.com exists
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 404
+
+      45 |     await request(app).post('/api/auth/register').send({name:'Harsh',email:'wrong-password@example.com',password:'Student123!'});
+      46 |     const r=await request(app).post('/api/auth/login').send({email,password:'Wrong123!'});
+    > 47 |     expect(r.status).toBe(401);
+         |                      ^
+      48 |     expect(r.body.error.message).toBe('Email or password is incorrect. Please try again.');
+      49 |   });
+      50 | });
+
+      at test/auth.test.ts:47:22
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 5 passed, 8 total
+Snapshots:   0 total
+Time:        1.823 s, estimated 2 s
+Ran all test suites.
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /workspace/scratch/969c0570e0ac/backend
+npm error workspace backend@1.0.0
+npm error location /workspace/scratch/969c0570e0ac/backend
+npm error command failed
+npm error command sh -c jest --runInBand --coverage --coverage=false
