@@ -29,3 +29,9 @@ it('rejects updates that collide with another code and missing event IDs',async(
   expect((await api.put(`/api/events/${first.body.id}`).set(auth(token)).send({...a,code:b.code})).status).toBe(409);
   expect((await api.put('/api/events/unknown').set(auth(token)).send(a)).status).toBe(404);
 });
+it('deletes an event and reports missing events',async()=>{
+  const {token}=await actor('ADMIN');const r=await api.post('/api/events').set(auth(token)).send(eventInput());
+  expect((await api.delete(`/api/events/${r.body.id}`).set(auth(token))).status).toBe(204);
+  expect(await db.event.findUnique({where:{id:r.body.id}})).toBeNull();
+  expect((await api.delete(`/api/events/${r.body.id}`).set(auth(token))).status).toBe(404);
+});

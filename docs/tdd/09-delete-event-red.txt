@@ -1,0 +1,40 @@
+Real PostgreSQL ready on localhost:5433 (development and test databases). Ctrl+C to stop.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend@1.0.0 test
+> jest --runInBand --coverage --coverage=false
+
+FAIL test/events.test.ts
+  ● deletes an event and reports missing events
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 204
+    Received: 404
+
+      32 | it('deletes an event and reports missing events',async()=>{
+      33 |   const {token}=await actor('ADMIN');const r=await api.post('/api/events').set(auth(token)).send(eventInput());
+    > 34 |   expect((await api.delete(`/api/events/${r.body.id}`).set(auth(token))).status).toBe(204);
+         |                                                                                  ^
+      35 |   expect(await db.event.findUnique({where:{id:r.body.id}})).toBeNull();
+      36 |   expect((await api.delete(`/api/events/${r.body.id}`).set(auth(token))).status).toBe(404);
+      37 | });
+
+      at Object.<anonymous> (test/events.test.ts:34:82)
+
+PASS test/auth.test.ts
+PASS test/security.test.ts
+PASS test/access.test.ts
+
+Test Suites: 1 failed, 3 passed, 4 total
+Tests:       1 failed, 33 passed, 34 total
+Snapshots:   0 total
+Time:        2.322 s, estimated 3 s
+Ran all test suites.
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /workspace/scratch/969c0570e0ac/backend
+npm error workspace backend@1.0.0
+npm error location /workspace/scratch/969c0570e0ac/backend
+npm error command failed
+npm error command sh -c jest --runInBand --coverage --coverage=false
