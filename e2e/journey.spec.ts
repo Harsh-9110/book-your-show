@@ -9,9 +9,11 @@ for(const mode of modes)test(`real booking journey and accessibility: ${mode.nam
  async function capture(name:string){
   await page.evaluate(()=>document.fonts.ready);
   await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  const focused=await page.evaluateHandle(()=>document.activeElement);
   const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();checks.push({page:name,violations:result.violations,passes:result.passes.length});
+  await focused.evaluate(node=>{if(node instanceof HTMLElement)node.focus({preventScroll:true});});await focused.dispose();
   await mkdir('docs/results',{recursive:true});await writeFile(`docs/results/accessibility-${mode.name}.json`,JSON.stringify(checks,null,2));
-  if(process.env.CAPTURE_SCREENSHOTS==='1'){await mkdir('docs/screenshots',{recursive:true});await page.screenshot({path:`docs/screenshots/${mode.name}-${name}.png`,fullPage:true,animations:'disabled'});}
+  if(process.env.CAPTURE_SCREENSHOTS==='1'){await mkdir('docs/screenshots',{recursive:true});await page.screenshot({path:`docs/screenshots/${mode.name}-${name}.png`,fullPage:false,animations:'disabled'});}
   expect(result.violations,`${mode.name} ${name} accessibility`).toEqual([]);
  }
  await page.goto('/');await capture('landing');
