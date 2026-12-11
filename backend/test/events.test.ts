@@ -18,3 +18,14 @@ it('normalizes codes and returns 409 on duplicate creation',async()=>{
   expect(first.status).toBe(201);expect(first.body.code).toBe(data.code.toUpperCase());
   const second=await api.post('/api/events').set(auth(token)).send(data);expect(second.status).toBe(409);
 });
+it('updates details while preserving its own unique code',async()=>{
+  const {token}=await actor('ADMIN');const data=eventInput();const first=await api.post('/api/events').set(auth(token)).send(data);
+  const r=await api.put(`/api/events/${first.body.id}`).set(auth(token)).send({...data,name:'New title'});
+  expect(r.status).toBe(200);expect(r.body.name).toBe('New title');
+});
+it('rejects updates that collide with another code and missing event IDs',async()=>{
+  const {token}=await actor('ADMIN');const a=eventInput();const b=eventInput();
+  const first=await api.post('/api/events').set(auth(token)).send(a);await api.post('/api/events').set(auth(token)).send(b);
+  expect((await api.put(`/api/events/${first.body.id}`).set(auth(token)).send({...a,code:b.code})).status).toBe(409);
+  expect((await api.put('/api/events/unknown').set(auth(token)).send(a)).status).toBe(404);
+});
