@@ -35,3 +35,10 @@ it('deletes an event and reports missing events',async()=>{
   expect(await db.event.findUnique({where:{id:r.body.id}})).toBeNull();
   expect((await api.delete(`/api/events/${r.body.id}`).set(auth(token))).status).toBe(404);
 });
+it('lets admins add positive whole seats and preserves capacity',async()=>{
+  const a=await actor('ADMIN');const u=await actor();const e=(await api.post('/api/events').set(auth(a.token)).send(eventInput())).body;
+  expect((await api.post(`/api/events/${e.id}/add-seats`).set(auth(u.token)).send({seats:2})).status).toBe(403);
+  const r=await api.post(`/api/events/${e.id}/add-seats`).set(auth(a.token)).send({seats:5});expect(r.status).toBe(200);expect(r.body.seatsAvailable).toBe(25);expect(r.body.capacity).toBe(25);
+  for(const seats of [0,-1,0.5,'2']) expect((await api.post(`/api/events/${e.id}/add-seats`).set(auth(a.token)).send({seats})).status).toBe(422);
+  expect((await api.post('/api/events/missing/add-seats').set(auth(a.token)).send({seats:2})).status).toBe(404);
+});
