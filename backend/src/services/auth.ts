@@ -11,6 +11,7 @@ const registration = z
       .string()
       .min(8)
       .max(72)
+    .refine(value => Buffer.byteLength(value, 'utf8') <= 72, 'Password must be at most 72 UTF-8 bytes')
       .regex(/[a-z]/, 'Include a lowercase letter')
       .regex(/[A-Z]/, 'Include an uppercase letter')
       .regex(/[0-9]/, 'Include a number'),
