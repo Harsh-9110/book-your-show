@@ -6,7 +6,13 @@ export class SmartSearchService {
   constructor(private ai:AiClient,private search:SearchService,private clock:Clock){}
   async find(raw:unknown){
     const q=z.string().trim().min(1).max(200).parse(raw);
-    const filters=filterSchema.parse(await this.ai.parse(q,this.clock.now()));
-    return {...await this.search.search(filters),filters,fallback:false};
+    try {
+      const filters=filterSchema.parse(await this.ai.parse(q,this.clock.now()));
+      if(!Object.keys(filters).length) throw new Error('No useful filters');
+      return {...await this.search.search(filters),filters,fallback:false};
+    }catch{
+      const filters={q};
+      return {...await this.search.search(filters),filters,fallback:true,message:'Smart search is unavailable. Showing plain keyword matches instead. Try an event name or venue.'};
+    }
   }
 }
