@@ -1,3 +1,7 @@
+import {PrismaBookings} from './repositories/bookings';
+import {BookingService} from './services/bookings';
+import {BookingController} from './controllers/bookings';
+import {bookingRoutes} from './routes/bookings';
 import {Clock,systemClock} from './clock';
 import {SearchService} from './services/search';
 import {PrismaEvents} from './repositories/events';
@@ -27,6 +31,7 @@ export function createApp(options:{clock?:Clock}={}) {
   app.put('/api/events/:id',adminOnly);
   app.delete('/api/events/:id',adminOnly);
   app.use('/api/events',eventRoutes(new EventController(new EventService(new PrismaEvents()),new SearchService(new PrismaEvents(),options.clock ?? systemClock))));
+  app.use('/api',bookingRoutes(new BookingController(new BookingService(new PrismaBookings(),new PrismaEvents(),options.clock ?? systemClock))));
   app.use(errors);
   return app;
 }

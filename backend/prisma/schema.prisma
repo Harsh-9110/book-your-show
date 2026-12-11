@@ -7,6 +7,7 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 model User {
+  bookings Booking[]
   id String @id @default(uuid())
   name String
   email String @unique
@@ -14,6 +15,7 @@ model User {
   role String @default("USER")
 }
 model Event {
+  bookings Booking[]
   id String @id @default(uuid())
   code String @unique
   name String
@@ -23,4 +25,18 @@ model Event {
   pricePaise Int
   seatsAvailable Int
   capacity Int
+}
+
+model Booking {
+  id String @id @default(uuid())
+  userId String
+  user User @relation(fields:[userId],references:[id])
+  eventId String
+  event Event @relation(fields:[eventId],references:[id])
+  tickets Int
+  unitPricePaise Int
+  totalPaise BigInt
+  createdAt DateTime @db.Timestamptz(3)
+  status String @default("CONFIRMED")
+  @@index([userId,createdAt])
 }
