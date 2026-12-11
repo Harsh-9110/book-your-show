@@ -23,3 +23,9 @@ it.each(['2035-01-10T00:00:00Z','2036-01-01T00:00:00Z'])('uses the injected cloc
   const r=await request(timed).post(`/api/events/${event.id}/book`).set(auth(token)).send({tickets:1});expect(r.status).toBe(409);expect((await db.event.findUniqueOrThrow({where:{id:event.id}})).seatsAvailable).toBe(5);
 });
 it('returns 404 for a missing event',async()=>{const {token}=await actor();expect((await api.post('/api/events/missing/book').set(auth(token)).send({tickets:1})).status).toBe(404);});
+it('lists only the signed-in users bookings with event details',async()=>{
+  const a=await actor();const b=await actor();const e=await fixture();
+  await api.post(`/api/events/${e.id}/book`).set(auth(a.token)).send({tickets:1});
+  await api.post(`/api/events/${e.id}/book`).set(auth(b.token)).send({tickets:2});
+  const r=await api.get('/api/bookings/me').set(auth(a.token));expect(r.status).toBe(200);expect(r.body).toHaveLength(1);expect(r.body[0].userId).toBe(a.user.id);expect(r.body[0].event.name).toBe('Campus live');
+});
