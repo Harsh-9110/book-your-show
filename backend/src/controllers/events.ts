@@ -9,5 +9,7 @@ export class EventController {
   remove=async(req:Request,res:Response)=>{await this.service.remove(String(req.params.id));res.status(204).end();};
   addSeats=async(req:Request,res:Response)=>{res.json(await this.service.addSeats(String(req.params.id),req.body));};
   smartSearch=async(req:Request,res:Response)=>{res.json(await this.smart.find(req.query.q));};
+  stats=async(_req:Request,res:Response)=>{res.json(await this.service.stats());};
+  all=async(req:Request,res:Response)=>{res.json(await this.service.all(req.query));};
   create=async(req:Request,res:Response)=>{res.status(201).json(await this.service.create(req.body));};
 }

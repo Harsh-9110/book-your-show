@@ -8,6 +8,12 @@ export type EventInput=z.infer<typeof eventSchema>;
 export const publicEvent=({pricePaise,...event}:Event)=>({...event,price:pricePaise/100});
 export class EventService {
   constructor(private events:EventRepository){}
+  async stats(){const {revenuePaise,...stats}=await this.events.stats();return {...stats,revenue:Number(revenuePaise)/100};}
+  async all(raw:unknown){
+    const {page,limit}=z.object({page:z.coerce.number().int().min(1).default(1),limit:z.coerce.number().int().min(1).max(100).default(20)}).strict().parse(raw);
+    const result=await this.events.search({},[{date:'desc'},{id:'asc'}],(page-1)*limit,limit);
+    return {...result,items:result.items.map(publicEvent),page,limit};
+  }
   async addSeats(id:string,raw:unknown){
     const {seats}=z.object({seats:z.number().int().min(1).max(1000000)}).strict().parse(raw);
     if(!(await this.events.get(id))) throw new AppError(404,'NOT_FOUND','Event not found. Please return to Explore.');
