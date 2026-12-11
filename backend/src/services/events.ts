@@ -15,6 +15,7 @@ export class EventService {
   }
   async remove(id:string){
     if(!(await this.events.get(id))) throw new AppError(404,'NOT_FOUND','Event not found. Please return to Explore.');
+    if(await this.events.hasBookings(id)) throw new AppError(409,'HAS_BOOKINGS','This event has booking history and cannot be deleted.');
     await this.events.remove(id);
   }
   async update(id:string,raw:unknown){
@@ -22,7 +23,7 @@ export class EventService {
     if(!(await this.events.get(id))) throw new AppError(404,'NOT_FOUND','Event not found. Please return to Explore.');
     const duplicate=await this.events.byCode(input.code);
     if(duplicate && duplicate.id!==id) throw new AppError(409,'CONFLICT','That event code is already in use. Please choose another.');
-    const {price,date,...rest}=input;
+    const {price,date,seatsAvailable:_seats,...rest}=input;
     return publicEvent(await this.events.update(id,{...rest,date:new Date(date),pricePaise:Math.round(price*100)}));
   }
   async create(raw:unknown){

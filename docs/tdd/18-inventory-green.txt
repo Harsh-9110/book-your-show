@@ -1,0 +1,19 @@
+Real PostgreSQL ready on localhost:5433 (development and test databases). Ctrl+C to stop.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend@1.0.0 test
+> jest --runInBand --coverage --coverage=false
+
+PASS test/events.test.ts
+PASS test/concurrency.test.ts
+PASS test/auth.test.ts
+PASS test/bookings.test.ts
+PASS test/search.test.ts
+PASS test/security.test.ts
+PASS test/access.test.ts
+
+Test Suites: 7 passed, 7 total
+Tests:       66 passed, 66 total
+Snapshots:   0 total
+Time:        3.582 s
+Ran all test suites.
