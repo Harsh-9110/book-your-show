@@ -1,0 +1,95 @@
+Real PostgreSQL ready on localhost:5433 (development and test databases). Ctrl+C to stop.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend@1.0.0 test
+> jest --runInBand --coverage --coverage=false
+
+FAIL test/auth.test.ts
+  registration
+    ✓ creates a student and returns a one-hour token without exposing their password (126 ms)
+  registration validation
+    ✕ rejects invalid credentials and admin self-registration: {"name":"","email":"bad","password":"short"} (59 ms)
+    ✕ rejects invalid credentials and admin self-registration: {"name":"Harsh","email":"h@example.com","password":"alllowercase"} (56 ms)
+    ✕ rejects invalid credentials and admin self-registration: {"name":"Harsh","email":"h@example.com","password":"Student123!","role":"ADMIN"} (115 ms)
+    ✕ normalizes emails and rejects duplicates clearly (113 ms)
+
+  ● registration validation › rejects invalid credentials and admin self-registration: {"name":"","email":"bad","password":"short"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+      20 |   ])('rejects invalid credentials and admin self-registration: %j',async(input)=>{
+      21 |     const r=await request(app).post('/api/auth/register').send(input);
+    > 22 |     expect(r.status).toBe(422);
+         |                      ^
+      23 |     expect(r.body.error.code).toBe('VALIDATION');
+      24 |   });
+      25 |   it('normalizes emails and rejects duplicates clearly',async()=>{
+
+      at test/auth.test.ts:22:22
+
+  ● registration validation › rejects invalid credentials and admin self-registration: {"name":"Harsh","email":"h@example.com","password":"alllowercase"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+      20 |   ])('rejects invalid credentials and admin self-registration: %j',async(input)=>{
+      21 |     const r=await request(app).post('/api/auth/register').send(input);
+    > 22 |     expect(r.status).toBe(422);
+         |                      ^
+      23 |     expect(r.body.error.code).toBe('VALIDATION');
+      24 |   });
+      25 |   it('normalizes emails and rejects duplicates clearly',async()=>{
+
+      at test/auth.test.ts:22:22
+
+  ● registration validation › rejects invalid credentials and admin self-registration: {"name":"Harsh","email":"h@example.com","password":"Student123!","role":"ADMIN"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 500
+
+      20 |   ])('rejects invalid credentials and admin self-registration: %j',async(input)=>{
+      21 |     const r=await request(app).post('/api/auth/register').send(input);
+    > 22 |     expect(r.status).toBe(422);
+         |                      ^
+      23 |     expect(r.body.error.code).toBe('VALIDATION');
+      24 |   });
+      25 |   it('normalizes emails and rejects duplicates clearly',async()=>{
+
+      at test/auth.test.ts:22:22
+
+  ● registration validation › normalizes emails and rejects duplicates clearly
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 201
+
+      27 |     await request(app).post('/api/auth/register').send({name:'Harsh',email,password:'Student123!'});
+      28 |     const r=await request(app).post('/api/auth/register').send({name:'Harsh',email:` ${email.toUpperCase()} `,password:'Student123!'});
+    > 29 |     expect(r.status).toBe(409);
+         |                      ^
+      30 |     expect(r.body.error.code).toBe('CONFLICT');
+      31 |   });
+      32 | });
+
+      at Object.<anonymous> (test/auth.test.ts:29:22)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 1 passed, 5 total
+Snapshots:   0 total
+Time:        1.906 s, estimated 2 s
+Ran all test suites.
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /workspace/scratch/969c0570e0ac/backend
+npm error workspace backend@1.0.0
+npm error location /workspace/scratch/969c0570e0ac/backend
+npm error command failed
+npm error command sh -c jest --runInBand --coverage --coverage=false
