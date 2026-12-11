@@ -1,0 +1,44 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend@1.0.0 test
+> vitest run --coverage --coverage.enabled=false
+
+
+ RUN  v3.2.7 /workspace/scratch/969c0570e0ac/frontend
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/landing.test.tsx [ src/landing.test.tsx ]
+Error: Failed to resolve import "./pages/Landing" from "src/landing.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /workspace/scratch/969c0570e0ac/frontend/src/landing.test.tsx:5:22
+  4  |  import { MemoryRouter } from "react-router-dom";
+  5  |  import { expect, it } from "vitest";
+  6  |  import { Landing } from "./pages/Landing";
+     |                           ^
+  7  |  import { ThemeToggle } from "./components/ThemeToggle";
+  8  |  it("invites visitors to sign in without fetching protected events", () => {
+ ❯ TransformPluginContext._formatLog ../node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41
+ ❯ TransformPluginContext.error ../node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16
+ ❯ normalizeUrl ../node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23
+ ❯ ../node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+ ❯ TransformPluginContext.transform ../node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7
+ ❯ EnvironmentPluginContainer.transform ../node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18
+ ❯ loadAndTransform ../node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  07:33:08
+   Duration  552ms (transform 20ms, setup 107ms, collect 0ms, tests 0ms, environment 251ms, prepare 53ms)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /workspace/scratch/969c0570e0ac/frontend
+npm error workspace frontend@1.0.0
+npm error location /workspace/scratch/969c0570e0ac/frontend
+npm error command failed
+npm error command sh -c vitest run --coverage --coverage.enabled=false
