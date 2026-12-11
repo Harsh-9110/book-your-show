@@ -1,0 +1,45 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend@1.0.0 test
+> vitest run --coverage --coverage.enabled=false
+
+
+ RUN  v3.2.7 /workspace/scratch/969c0570e0ac/frontend
+
+ ❯ src/ticket.test.tsx (2 tests | 1 failed) 111ms
+   × displays the real reference, QR and calendar download 109ms
+     → expect(element).toBeVisible()
+
+Received element is not visible:
+  <code />
+   ✓ exports UTC calendar times and escapes event text 1ms
+ ✓ src/booking.test.tsx (3 tests) 220ms
+ ✓ src/landing.test.tsx (2 tests) 121ms
+ ✓ src/auth.test.tsx (3 tests) 394ms
+ ✓ src/explore.test.tsx (4 tests) 372ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/ticket.test.tsx > displays the real reference, QR and calendar download
+Error: expect(element).toBeVisible()
+
+Received element is not visible:
+  <code />
+ ❯ src/ticket.test.tsx:8:99
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 13 passed (14)
+   Start at  07:39:21
+   Duration  1.80s (transform 671ms, setup 907ms, collect 2.18s, tests 1.22s, environment 1.95s, prepare 439ms)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /workspace/scratch/969c0570e0ac/frontend
+npm error workspace frontend@1.0.0
+npm error location /workspace/scratch/969c0570e0ac/frontend
+npm error command failed
+npm error command sh -c vitest run --coverage --coverage.enabled=false
