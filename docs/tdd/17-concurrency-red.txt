@@ -1,0 +1,44 @@
+Real PostgreSQL ready on localhost:5433 (development and test databases). Ctrl+C to stop.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend@1.0.0 test
+> jest --runInBand --coverage --coverage=false
+
+FAIL test/concurrency.test.ts
+  ● allows exactly five of twenty simultaneous one-seat bookings
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 5
+    Received length: 13
+    Received array:  [[Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], …]
+
+      4 |   const {token}=await actor();const event=await db.event.create({data:{code:'LAST-FIVE',name:'Last seats',venue:'Campus',category:'concert',date:new Date('2035-01-01'),pricePaise:10000,seatsAvailable:5,capacity:5}});
+      5 |   const results=await Promise.all(Array.from({length:20},()=>api.post(`/api/events/${event.id}/book`).set(auth(token)).send({tickets:1})));
+    > 6 |   expect(results.filter(r=>r.status===201)).toHaveLength(5);
+        |                                             ^
+      7 |   expect(results.filter(r=>r.status===409)).toHaveLength(15);
+      8 |   expect((await db.event.findUniqueOrThrow({where:{id:event.id}})).seatsAvailable).toBe(0);
+      9 |   expect(await db.booking.count({where:{eventId:event.id,status:'CONFIRMED'}})).toBe(5);
+
+      at Object.<anonymous> (test/concurrency.test.ts:6:45)
+
+PASS test/events.test.ts
+PASS test/auth.test.ts
+PASS test/bookings.test.ts
+PASS test/security.test.ts
+PASS test/search.test.ts
+PASS test/access.test.ts
+
+Test Suites: 1 failed, 6 passed, 7 total
+Tests:       1 failed, 64 passed, 65 total
+Snapshots:   0 total
+Time:        2.612 s, estimated 4 s
+Ran all test suites.
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /workspace/scratch/969c0570e0ac/backend
+npm error workspace backend@1.0.0
+npm error location /workspace/scratch/969c0570e0ac/backend
+npm error command failed
+npm error command sh -c jest --runInBand --coverage --coverage=false
