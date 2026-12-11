@@ -8,6 +8,14 @@ export type EventInput=z.infer<typeof eventSchema>;
 export const publicEvent=({pricePaise,...event}:Event)=>({...event,price:pricePaise/100});
 export class EventService {
   constructor(private events:EventRepository){}
+  async update(id:string,raw:unknown){
+    const input=eventSchema.parse(raw);
+    if(!(await this.events.get(id))) throw new AppError(404,'NOT_FOUND','Event not found. Please return to Explore.');
+    const duplicate=await this.events.byCode(input.code);
+    if(duplicate && duplicate.id!==id) throw new AppError(409,'CONFLICT','That event code is already in use. Please choose another.');
+    const {price,date,...rest}=input;
+    return publicEvent(await this.events.update(id,{...rest,date:new Date(date),pricePaise:Math.round(price*100)}));
+  }
   async create(raw:unknown){
     const input=eventSchema.parse(raw);
     if(await this.events.byCode(input.code)) throw new AppError(409,'CONFLICT','That event code is already in use. Please choose another.');
