@@ -1,0 +1,15 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend@1.0.0 test
+> vitest run --coverage --coverage.enabled=false
+
+
+ RUN  v3.2.7 /workspace/scratch/969c0570e0ac/frontend
+
+ ✓ src/landing.test.tsx (2 tests) 106ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  07:34:12
+   Duration  1.22s (transform 96ms, setup 100ms, collect 451ms, tests 106ms, environment 251ms, prepare 79ms)
+
