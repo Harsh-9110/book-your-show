@@ -1,0 +1,162 @@
+Real PostgreSQL ready on localhost:5433 (development and test databases). Ctrl+C to stop.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend@1.0.0 test
+> jest --runInBand --coverage --coverage=false
+
+PASS test/auth.test.ts
+PASS test/events.test.ts
+PASS test/bookings.test.ts
+PASS test/search.test.ts
+PASS test/concurrency.test.ts
+PASS test/access.test.ts
+FAIL test/smart-search.test.ts
+  ● falls back for untrusted AI output null
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 422
+
+      15 |   const {token}=await actor();const ai={parse:jest.fn().mockResolvedValue(output)};
+      16 |   const r=await request(createApp({ai})).get('/api/events/smart-search?q=Campus').set(auth(token));
+    > 17 |   expect(r.status).toBe(200);expect(r.body.fallback).toBe(true);expect(r.body.filters).toEqual({q:'Campus'});expect(r.body.message).toMatch(/keyword/i);
+         |                    ^
+      18 | });
+      19 | it('falls back when the AI service fails and never calls AI for overlong queries',async()=>{
+      20 |   const {token}=await actor();const ai={parse:jest.fn().mockRejectedValue(new Error('offline'))};const app=createApp({ai});
+
+      at test/smart-search.test.ts:17:20
+
+  ● falls back for untrusted AI output {"deleteEverything":true}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 422
+
+      15 |   const {token}=await actor();const ai={parse:jest.fn().mockResolvedValue(output)};
+      16 |   const r=await request(createApp({ai})).get('/api/events/smart-search?q=Campus').set(auth(token));
+    > 17 |   expect(r.status).toBe(200);expect(r.body.fallback).toBe(true);expect(r.body.filters).toEqual({q:'Campus'});expect(r.body.message).toMatch(/keyword/i);
+         |                    ^
+      18 | });
+      19 | it('falls back when the AI service fails and never calls AI for overlong queries',async()=>{
+      20 |   const {token}=await actor();const ai={parse:jest.fn().mockRejectedValue(new Error('offline'))};const app=createApp({ai});
+
+      at test/smart-search.test.ts:17:20
+
+  ● falls back for untrusted AI output {"category":"invalid"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 422
+
+      15 |   const {token}=await actor();const ai={parse:jest.fn().mockResolvedValue(output)};
+      16 |   const r=await request(createApp({ai})).get('/api/events/smart-search?q=Campus').set(auth(token));
+    > 17 |   expect(r.status).toBe(200);expect(r.body.fallback).toBe(true);expect(r.body.filters).toEqual({q:'Campus'});expect(r.body.message).toMatch(/keyword/i);
+         |                    ^
+      18 | });
+      19 | it('falls back when the AI service fails and never calls AI for overlong queries',async()=>{
+      20 |   const {token}=await actor();const ai={parse:jest.fn().mockRejectedValue(new Error('offline'))};const app=createApp({ai});
+
+      at test/smart-search.test.ts:17:20
+
+  ● falls back for untrusted AI output {"maxPrice":-1}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 422
+
+      15 |   const {token}=await actor();const ai={parse:jest.fn().mockResolvedValue(output)};
+      16 |   const r=await request(createApp({ai})).get('/api/events/smart-search?q=Campus').set(auth(token));
+    > 17 |   expect(r.status).toBe(200);expect(r.body.fallback).toBe(true);expect(r.body.filters).toEqual({q:'Campus'});expect(r.body.message).toMatch(/keyword/i);
+         |                    ^
+      18 | });
+      19 | it('falls back when the AI service fails and never calls AI for overlong queries',async()=>{
+      20 |   const {token}=await actor();const ai={parse:jest.fn().mockRejectedValue(new Error('offline'))};const app=createApp({ai});
+
+      at test/smart-search.test.ts:17:20
+
+  ● falls back for untrusted AI output {"minPrice":500,"maxPrice":1}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 422
+
+      15 |   const {token}=await actor();const ai={parse:jest.fn().mockResolvedValue(output)};
+      16 |   const r=await request(createApp({ai})).get('/api/events/smart-search?q=Campus').set(auth(token));
+    > 17 |   expect(r.status).toBe(200);expect(r.body.fallback).toBe(true);expect(r.body.filters).toEqual({q:'Campus'});expect(r.body.message).toMatch(/keyword/i);
+         |                    ^
+      18 | });
+      19 | it('falls back when the AI service fails and never calls AI for overlong queries',async()=>{
+      20 |   const {token}=await actor();const ai={parse:jest.fn().mockRejectedValue(new Error('offline'))};const app=createApp({ai});
+
+      at test/smart-search.test.ts:17:20
+
+  ● falls back for untrusted AI output {}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      15 |   const {token}=await actor();const ai={parse:jest.fn().mockResolvedValue(output)};
+      16 |   const r=await request(createApp({ai})).get('/api/events/smart-search?q=Campus').set(auth(token));
+    > 17 |   expect(r.status).toBe(200);expect(r.body.fallback).toBe(true);expect(r.body.filters).toEqual({q:'Campus'});expect(r.body.message).toMatch(/keyword/i);
+         |                                                      ^
+      18 | });
+      19 | it('falls back when the AI service fails and never calls AI for overlong queries',async()=>{
+      20 |   const {token}=await actor();const ai={parse:jest.fn().mockRejectedValue(new Error('offline'))};const app=createApp({ai});
+
+      at test/smart-search.test.ts:17:54
+
+  ● falls back when the AI service fails and never calls AI for overlong queries
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: undefined
+
+      19 | it('falls back when the AI service fails and never calls AI for overlong queries',async()=>{
+      20 |   const {token}=await actor();const ai={parse:jest.fn().mockRejectedValue(new Error('offline'))};const app=createApp({ai});
+    > 21 |   expect((await request(app).get('/api/events/smart-search?q=music').set(auth(token))).body.fallback).toBe(true);
+         |                                                                                                       ^
+      22 |   expect((await request(app).get(`/api/events/smart-search?q=${'a'.repeat(201)}`).set(auth(token))).status).toBe(422);expect(ai.parse).toHaveBeenCalledTimes(1);
+      23 | });
+      24 | it('rate limits smart search',async()=>{
+
+      at Object.<anonymous> (test/smart-search.test.ts:21:103)
+
+  ● rate limits smart search
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 429
+    Received: 200
+
+      25 |   const {token}=await actor();const app=createApp({ai:{parse:async()=>({name:'music'})}});let status=0;
+      26 |   for(let i=0;i<11;i++)status=(await request(app).get('/api/events/smart-search?q=music').set(auth(token))).status;
+    > 27 |   expect(status).toBe(429);
+         |                  ^
+      28 | });
+      29 |
+
+      at Object.<anonymous> (test/smart-search.test.ts:27:18)
+
+PASS test/security.test.ts
+
+Test Suites: 1 failed, 7 passed, 8 total
+Tests:       8 failed, 67 passed, 75 total
+Snapshots:   0 total
+Time:        3.429 s, estimated 4 s
+Ran all test suites.
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /workspace/scratch/969c0570e0ac/backend
+npm error workspace backend@1.0.0
+npm error location /workspace/scratch/969c0570e0ac/backend
+npm error command failed
+npm error command sh -c jest --runInBand --coverage --coverage=false
