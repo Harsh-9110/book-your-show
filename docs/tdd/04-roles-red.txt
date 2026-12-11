@@ -1,0 +1,139 @@
+Real PostgreSQL ready on localhost:5433 (development and test databases). Ctrl+C to stop.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend@1.0.0 test
+> jest --runInBand --coverage --coverage=false
+
+FAIL test/access.test.ts
+  ● protects /api/events
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 404
+
+      3 | afterAll(()=>db.$disconnect());
+      4 | it.each(['/api/events','/api/events/search','/api/events/smart-search','/api/bookings/me'])('protects %s',async(path)=>{
+    > 5 |   const r=await api.get(path);expect(r.status).toBe(401);expect(r.body.error.code).toBe('UNAUTHORIZED');
+        |                                                ^
+      6 | });
+      7 | it.each(['broken','Bearer bad-token'])('rejects invalid authorization %s',async(header)=>{
+      8 |   expect((await api.get('/api/events').set('Authorization',header)).status).toBe(401);
+
+      at test/access.test.ts:5:48
+
+  ● protects /api/events/search
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 404
+
+      3 | afterAll(()=>db.$disconnect());
+      4 | it.each(['/api/events','/api/events/search','/api/events/smart-search','/api/bookings/me'])('protects %s',async(path)=>{
+    > 5 |   const r=await api.get(path);expect(r.status).toBe(401);expect(r.body.error.code).toBe('UNAUTHORIZED');
+        |                                                ^
+      6 | });
+      7 | it.each(['broken','Bearer bad-token'])('rejects invalid authorization %s',async(header)=>{
+      8 |   expect((await api.get('/api/events').set('Authorization',header)).status).toBe(401);
+
+      at test/access.test.ts:5:48
+
+  ● protects /api/events/smart-search
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 404
+
+      3 | afterAll(()=>db.$disconnect());
+      4 | it.each(['/api/events','/api/events/search','/api/events/smart-search','/api/bookings/me'])('protects %s',async(path)=>{
+    > 5 |   const r=await api.get(path);expect(r.status).toBe(401);expect(r.body.error.code).toBe('UNAUTHORIZED');
+        |                                                ^
+      6 | });
+      7 | it.each(['broken','Bearer bad-token'])('rejects invalid authorization %s',async(header)=>{
+      8 |   expect((await api.get('/api/events').set('Authorization',header)).status).toBe(401);
+
+      at test/access.test.ts:5:48
+
+  ● protects /api/bookings/me
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 404
+
+      3 | afterAll(()=>db.$disconnect());
+      4 | it.each(['/api/events','/api/events/search','/api/events/smart-search','/api/bookings/me'])('protects %s',async(path)=>{
+    > 5 |   const r=await api.get(path);expect(r.status).toBe(401);expect(r.body.error.code).toBe('UNAUTHORIZED');
+        |                                                ^
+      6 | });
+      7 | it.each(['broken','Bearer bad-token'])('rejects invalid authorization %s',async(header)=>{
+      8 |   expect((await api.get('/api/events').set('Authorization',header)).status).toBe(401);
+
+      at test/access.test.ts:5:48
+
+  ● rejects invalid authorization broken
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 404
+
+       6 | });
+       7 | it.each(['broken','Bearer bad-token'])('rejects invalid authorization %s',async(header)=>{
+    >  8 |   expect((await api.get('/api/events').set('Authorization',header)).status).toBe(401);
+         |                                                                             ^
+       9 | });
+      10 | it('forbids a student from creating an event',async()=>{
+      11 |   const {token}=await actor();expect((await api.post('/api/events').set(auth(token)).send({})).status).toBe(403);
+
+      at test/access.test.ts:8:77
+
+  ● rejects invalid authorization Bearer bad-token
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 404
+
+       6 | });
+       7 | it.each(['broken','Bearer bad-token'])('rejects invalid authorization %s',async(header)=>{
+    >  8 |   expect((await api.get('/api/events').set('Authorization',header)).status).toBe(401);
+         |                                                                             ^
+       9 | });
+      10 | it('forbids a student from creating an event',async()=>{
+      11 |   const {token}=await actor();expect((await api.post('/api/events').set(auth(token)).send({})).status).toBe(403);
+
+      at test/access.test.ts:8:77
+
+  ● forbids a student from creating an event
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 404
+
+       9 | });
+      10 | it('forbids a student from creating an event',async()=>{
+    > 11 |   const {token}=await actor();expect((await api.post('/api/events').set(auth(token)).send({})).status).toBe(403);
+         |                                                                                                        ^
+      12 | });
+      13 |
+
+      at Object.<anonymous> (test/access.test.ts:11:104)
+
+PASS test/auth.test.ts
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       7 failed, 8 passed, 15 total
+Snapshots:   0 total
+Time:        2.112 s
+Ran all test suites.
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /workspace/scratch/969c0570e0ac/backend
+npm error workspace backend@1.0.0
+npm error location /workspace/scratch/969c0570e0ac/backend
+npm error command failed
+npm error command sh -c jest --runInBand --coverage --coverage=false
