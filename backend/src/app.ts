@@ -1,3 +1,7 @@
+import {PrismaEvents} from './repositories/events';
+import {EventService} from './services/events';
+import {EventController} from './controllers/events';
+import {eventRoutes} from './routes/events';
 import helmet from 'helmet';
 import cors from 'cors';
 import {rateLimit} from 'express-rate-limit';
@@ -20,6 +24,7 @@ export function createApp() {
   app.post(['/api/events','/api/events/:id/add-seats'],adminOnly);
   app.put('/api/events/:id',adminOnly);
   app.delete('/api/events/:id',adminOnly);
+  app.use('/api/events',eventRoutes(new EventController(new EventService(new PrismaEvents()))));
   app.use(errors);
   return app;
 }
