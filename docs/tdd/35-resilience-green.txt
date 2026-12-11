@@ -1,0 +1,26 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend@1.0.0 test
+> vitest run --coverage --coverage.enabled=false
+
+
+ RUN  v3.2.7 /workspace/scratch/969c0570e0ac/frontend
+
+ ✓ src/resilience.test.tsx (3 tests) 77ms
+ ✓ src/booking.test.tsx (3 tests) 223ms
+ ✓ src/my-bookings.test.tsx (2 tests) 194ms
+ ✓ src/smart-search.test.tsx (2 tests) 292ms
+ ✓ src/auth.test.tsx (3 tests) 450ms
+ ✓ src/explore.test.tsx (4 tests) 410ms
+ ✓ src/admin.test.tsx (2 tests) 571ms
+   ✓ validates the create form and saves an event  380ms
+ ✓ src/app.test.tsx (2 tests) 352ms
+   ✓ protects private pages and signs in to the event dashboard  338ms
+ ✓ src/landing.test.tsx (2 tests) 82ms
+ ✓ src/ticket.test.tsx (2 tests) 74ms
+
+ Test Files  10 passed (10)
+      Tests  25 passed (25)
+   Start at  19:31:49
+   Duration  1.91s (transform 660ms, setup 964ms, collect 2.77s, tests 2.72s, environment 3.37s, prepare 735ms)
+
