@@ -44,6 +44,6 @@
     "*.{json,md,yaml,css,html}": "prettier --write"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22 <25"
   }
 }

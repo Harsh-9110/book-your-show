@@ -14,3 +14,7 @@ it('keeps keyboard focus inside a dialog and restores it when closed',async()=>{
  const trigger=document.createElement('button');trigger.textContent='Open';document.body.append(trigger);trigger.focus();
  const view=render(<Modal title="Confirm" onClose={vi.fn()}><button>Last action</button></Modal>);await userEvent.tab({shift:true});expect(screen.getByRole('button',{name:'Last action'})).toHaveFocus();await userEvent.tab();expect(screen.getByRole('button',{name:'Close dialog'})).toHaveFocus();view.unmount();expect(trigger).toHaveFocus();trigger.remove();
 });
+it('makes background controls inert while a modal is open',()=>{
+ const view=render(<><button>Background control</button><Modal title="Confirm" onClose={vi.fn()}><button>Confirm action</button></Modal></>);
+ expect(screen.getByText('Background control').inert).toBe(true);view.unmount();
+});
