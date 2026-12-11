@@ -11,3 +11,15 @@ it('stores a booking and its price snapshot and decreases seats',async()=>{
   const stored=await db.$queryRaw<Array<{unitPricePaise:number;totalPaise:bigint}>>`SELECT "unitPricePaise","totalPaise" FROM "Booking" WHERE id=${r.body.id}`;
   expect(stored[0].unitPricePaise).toBe(49950);expect(Number(stored[0].totalPaise)).toBe(99900);
 });
+import request from 'supertest';
+import {createApp} from '../src/app';
+it.each([0,-1,1.5,'2',null,6])('rejects ticket count %j without changing seats',async(tickets)=>{
+  const {token}=await actor();const event=await fixture();
+  const r=await api.post(`/api/events/${event.id}/book`).set(auth(token)).send({tickets});
+  expect(r.status).toBe(tickets===6?409:422);expect((await db.event.findUniqueOrThrow({where:{id:event.id}})).seatsAvailable).toBe(5);expect(await db.booking.count()).toBe(0);
+});
+it.each(['2035-01-10T00:00:00Z','2036-01-01T00:00:00Z'])('uses the injected clock to reject a started event at %s',async(now)=>{
+  const {token}=await actor();const event=await fixture();const timed=createApp({clock:{now:()=>new Date(now)}});
+  const r=await request(timed).post(`/api/events/${event.id}/book`).set(auth(token)).send({tickets:1});expect(r.status).toBe(409);expect((await db.event.findUniqueOrThrow({where:{id:event.id}})).seatsAvailable).toBe(5);
+});
+it('returns 404 for a missing event',async()=>{const {token}=await actor();expect((await api.post('/api/events/missing/book').set(auth(token)).send({tickets:1})).status).toBe(404);});

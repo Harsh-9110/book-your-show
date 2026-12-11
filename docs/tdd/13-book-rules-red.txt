@@ -1,0 +1,176 @@
+Real PostgreSQL ready on localhost:5433 (development and test databases). Ctrl+C to stop.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend@1.0.0 test
+> jest --runInBand --coverage --coverage=false
+
+FAIL test/bookings.test.ts
+  ● rejects ticket count 0 without changing seats
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+      17 |   const {token}=await actor();const event=await fixture();
+      18 |   const r=await api.post(`/api/events/${event.id}/book`).set(auth(token)).send({tickets});
+    > 19 |   expect(r.status).toBe(tickets===6?409:422);expect((await db.event.findUniqueOrThrow({where:{id:event.id}})).seatsAvailable).toBe(5);expect(await db.booking.count()).toBe(0);
+         |                    ^
+      20 | });
+      21 | it.each(['2035-01-10T00:00:00Z','2036-01-01T00:00:00Z'])('uses the injected clock to reject a started event at %s',async(now)=>{
+      22 |   const {token}=await actor();const event=await fixture();const timed=createApp({clock:{now:()=>new Date(now)}});
+
+      at test/bookings.test.ts:19:20
+
+  ● rejects ticket count -1 without changing seats
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 201
+
+      17 |   const {token}=await actor();const event=await fixture();
+      18 |   const r=await api.post(`/api/events/${event.id}/book`).set(auth(token)).send({tickets});
+    > 19 |   expect(r.status).toBe(tickets===6?409:422);expect((await db.event.findUniqueOrThrow({where:{id:event.id}})).seatsAvailable).toBe(5);expect(await db.booking.count()).toBe(0);
+         |                    ^
+      20 | });
+      21 | it.each(['2035-01-10T00:00:00Z','2036-01-01T00:00:00Z'])('uses the injected clock to reject a started event at %s',async(now)=>{
+      22 |   const {token}=await actor();const event=await fixture();const timed=createApp({clock:{now:()=>new Date(now)}});
+
+      at test/bookings.test.ts:19:20
+
+  ● rejects ticket count 1.5 without changing seats
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 500
+
+      17 |   const {token}=await actor();const event=await fixture();
+      18 |   const r=await api.post(`/api/events/${event.id}/book`).set(auth(token)).send({tickets});
+    > 19 |   expect(r.status).toBe(tickets===6?409:422);expect((await db.event.findUniqueOrThrow({where:{id:event.id}})).seatsAvailable).toBe(5);expect(await db.booking.count()).toBe(0);
+         |                    ^
+      20 | });
+      21 | it.each(['2035-01-10T00:00:00Z','2036-01-01T00:00:00Z'])('uses the injected clock to reject a started event at %s',async(now)=>{
+      22 |   const {token}=await actor();const event=await fixture();const timed=createApp({clock:{now:()=>new Date(now)}});
+
+      at test/bookings.test.ts:19:20
+
+  ● rejects ticket count "2" without changing seats
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 500
+
+      17 |   const {token}=await actor();const event=await fixture();
+      18 |   const r=await api.post(`/api/events/${event.id}/book`).set(auth(token)).send({tickets});
+    > 19 |   expect(r.status).toBe(tickets===6?409:422);expect((await db.event.findUniqueOrThrow({where:{id:event.id}})).seatsAvailable).toBe(5);expect(await db.booking.count()).toBe(0);
+         |                    ^
+      20 | });
+      21 | it.each(['2035-01-10T00:00:00Z','2036-01-01T00:00:00Z'])('uses the injected clock to reject a started event at %s',async(now)=>{
+      22 |   const {token}=await actor();const event=await fixture();const timed=createApp({clock:{now:()=>new Date(now)}});
+
+      at test/bookings.test.ts:19:20
+
+  ● rejects ticket count null without changing seats
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 422
+    Received: 500
+
+      17 |   const {token}=await actor();const event=await fixture();
+      18 |   const r=await api.post(`/api/events/${event.id}/book`).set(auth(token)).send({tickets});
+    > 19 |   expect(r.status).toBe(tickets===6?409:422);expect((await db.event.findUniqueOrThrow({where:{id:event.id}})).seatsAvailable).toBe(5);expect(await db.booking.count()).toBe(0);
+         |                    ^
+      20 | });
+      21 | it.each(['2035-01-10T00:00:00Z','2036-01-01T00:00:00Z'])('uses the injected clock to reject a started event at %s',async(now)=>{
+      22 |   const {token}=await actor();const event=await fixture();const timed=createApp({clock:{now:()=>new Date(now)}});
+
+      at test/bookings.test.ts:19:20
+
+  ● rejects ticket count 6 without changing seats
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 201
+
+      17 |   const {token}=await actor();const event=await fixture();
+      18 |   const r=await api.post(`/api/events/${event.id}/book`).set(auth(token)).send({tickets});
+    > 19 |   expect(r.status).toBe(tickets===6?409:422);expect((await db.event.findUniqueOrThrow({where:{id:event.id}})).seatsAvailable).toBe(5);expect(await db.booking.count()).toBe(0);
+         |                    ^
+      20 | });
+      21 | it.each(['2035-01-10T00:00:00Z','2036-01-01T00:00:00Z'])('uses the injected clock to reject a started event at %s',async(now)=>{
+      22 |   const {token}=await actor();const event=await fixture();const timed=createApp({clock:{now:()=>new Date(now)}});
+
+      at test/bookings.test.ts:19:20
+
+  ● uses the injected clock to reject a started event at 2035-01-10T00:00:00Z
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 201
+
+      21 | it.each(['2035-01-10T00:00:00Z','2036-01-01T00:00:00Z'])('uses the injected clock to reject a started event at %s',async(now)=>{
+      22 |   const {token}=await actor();const event=await fixture();const timed=createApp({clock:{now:()=>new Date(now)}});
+    > 23 |   const r=await request(timed).post(`/api/events/${event.id}/book`).set(auth(token)).send({tickets:1});expect(r.status).toBe(409);expect((await db.event.findUniqueOrThrow({where:{id:event.id}})).seatsAvailable).toBe(5);
+         |                                                                                                                         ^
+      24 | });
+      25 | it('returns 404 for a missing event',async()=>{const {token}=await actor();expect((await api.post('/api/events/missing/book').set(auth(token)).send({tickets:1})).status).toBe(404);});
+      26 |
+
+      at test/bookings.test.ts:23:121
+
+  ● uses the injected clock to reject a started event at 2036-01-01T00:00:00Z
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 409
+    Received: 201
+
+      21 | it.each(['2035-01-10T00:00:00Z','2036-01-01T00:00:00Z'])('uses the injected clock to reject a started event at %s',async(now)=>{
+      22 |   const {token}=await actor();const event=await fixture();const timed=createApp({clock:{now:()=>new Date(now)}});
+    > 23 |   const r=await request(timed).post(`/api/events/${event.id}/book`).set(auth(token)).send({tickets:1});expect(r.status).toBe(409);expect((await db.event.findUniqueOrThrow({where:{id:event.id}})).seatsAvailable).toBe(5);
+         |                                                                                                                         ^
+      24 | });
+      25 | it('returns 404 for a missing event',async()=>{const {token}=await actor();expect((await api.post('/api/events/missing/book').set(auth(token)).send({tickets:1})).status).toBe(404);});
+      26 |
+
+      at test/bookings.test.ts:23:121
+
+  ● returns 404 for a missing event
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 500
+
+      23 |   const r=await request(timed).post(`/api/events/${event.id}/book`).set(auth(token)).send({tickets:1});expect(r.status).toBe(409);expect((await db.event.findUniqueOrThrow({where:{id:event.id}})).seatsAvailable).toBe(5);
+      24 | });
+    > 25 | it('returns 404 for a missing event',async()=>{const {token}=await actor();expect((await api.post('/api/events/missing/book').set(auth(token)).send({tickets:1})).status).toBe(404);});
+         |                                                                                                                                                                           ^
+      26 |
+
+      at Object.<anonymous> (test/bookings.test.ts:25:171)
+
+PASS test/auth.test.ts
+PASS test/events.test.ts
+PASS test/search.test.ts
+PASS test/security.test.ts
+PASS test/access.test.ts
+
+Test Suites: 1 failed, 5 passed, 6 total
+Tests:       9 failed, 50 passed, 59 total
+Snapshots:   0 total
+Time:        2.99 s, estimated 3 s
+Ran all test suites.
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /workspace/scratch/969c0570e0ac/backend
+npm error workspace backend@1.0.0
+npm error location /workspace/scratch/969c0570e0ac/backend
+npm error command failed
+npm error command sh -c jest --runInBand --coverage --coverage=false
