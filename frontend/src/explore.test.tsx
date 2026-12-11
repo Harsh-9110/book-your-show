@@ -16,3 +16,10 @@ it('shows events and applies a name or venue search',async()=>{
 it.each([[0,'2035-01-10T18:00:00Z','Sold out'],[5,'2020-01-01T00:00:00Z','Event already started']] as const)('explains disabled booking for %s seats', (seats,date,label)=>{
  render(<EventCard event={{...event,seatsAvailable:seats,date}} onBook={vi.fn()}/>);expect(screen.getByRole('button',{name:label})).toBeDisabled();
 });
+it('combines category price date and sort controls and supports the next page',async()=>{
+ const fetch=vi.fn().mockResolvedValue({ok:true,status:200,json:async()=>({items:[event],total:25,page:1,limit:12})});vi.stubGlobal('fetch',fetch);
+ render(<QueryClientProvider client={new QueryClient()}><Explore onBook={vi.fn()} onSmartSearch={vi.fn()}/></QueryClientProvider>);
+ await screen.findByText('Saffron Sessions');await userEvent.click(screen.getByRole('button',{name:'concert'}));expect(fetch).toHaveBeenLastCalledWith(expect.stringContaining('category=concert'),expect.any(Object));
+ await userEvent.click(screen.getByText('More filters'));await userEvent.type(screen.getByLabelText('Maximum price'),'500');await userEvent.selectOptions(screen.getByLabelText('Sort events'),'price');await userEvent.click(screen.getByRole('button',{name:'Apply filters'}));
+ expect(fetch).toHaveBeenLastCalledWith(expect.stringContaining('maxPrice=500'),expect.any(Object));await userEvent.click(screen.getByRole('button',{name:'Next page'}));expect(fetch).toHaveBeenLastCalledWith(expect.stringContaining('page=2'),expect.any(Object));
+});
