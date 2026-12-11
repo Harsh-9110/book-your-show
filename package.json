@@ -17,7 +17,9 @@
     "screenshots": "node scripts/screenshots.mjs",
     "db:local": "node scripts/local-postgres.mjs",
     "db:migrate": "npm run db:migrate -w backend",
-    "seed": "npm run seed -w backend"
+    "seed": "npm run seed -w backend",
+    "test:e2e": "playwright test",
+    "verify": "npm run lint && npm run typecheck && npm run report && npm run build"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

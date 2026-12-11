@@ -1,0 +1,822 @@
+Real PostgreSQL ready on localhost:5433 (development and test databases). Ctrl+C to stop.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> book-your-show@1.0.0 screenshots
+> node scripts/screenshots.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:76) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:89) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:111) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:161) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 e2e/journey.spec.ts:5:25 › real booking journey and accessibility: desktop-light (811ms)
+(node:272) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 e2e/journey.spec.ts:5:25 › real booking journey and accessibility: desktop-dark (714ms)
+(node:375) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  3 e2e/journey.spec.ts:5:25 › real booking journey and accessibility: mobile-light (701ms)
+(node:476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  4 e2e/journey.spec.ts:5:25 › real booking journey and accessibility: mobile-dark (663ms)
+
+
+  1) e2e/journey.spec.ts:5:25 › real booking journey and accessibility: desktop-light ──────────────
+
+    Error: desktop-light landing accessibility
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 58
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    +     "help": "Elements must meet minimum color contrast ratio thresholds",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#f6bb6e",
+    +               "contrastRatio": 3.54,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#626077",
+    +               "fontSize": "7.5pt (10px)",
+    +               "fontWeight": "bold",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 3.54 (foreground color: #626077, background color: #f6bb6e, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<div class=\"illustration-ticket\">",
+    +                 "target": Array [
+    +                   ".illustration-ticket",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.54 (foreground color: #626077, background color: #f6bb6e, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+    +         "html": "<span>YOU + YOUR PEOPLE</span>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".row:nth-child(4) > span",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.color",
+    +       "wcag2aa",
+    +       "wcag143",
+    +       "TTv5",
+    +       "TT13.c",
+    +       "EN-301-549",
+    +       "EN-9.1.4.3",
+    +       "ACT",
+    +       "RGAAv4",
+    +       "RGAA-3.2.1",
+    +     ],
+    +   },
+    + ]
+
+      13 |   await mkdir('docs/results',{recursive:true});await writeFile(`docs/results/accessibility-${mode.name}.json`,JSON.stringify(checks,null,2));
+      14 |   if(process.env.CAPTURE_SCREENSHOTS==='1'){await mkdir('docs/screenshots',{recursive:true});await page.screenshot({path:`docs/screenshots/${mode.name}-${name}.png`,fullPage:true,animations:'disabled'});}
+    > 15 |   expect(result.violations,`${mode.name} ${name} accessibility`).toEqual([]);
+         |                                                                  ^
+      16 |  }
+      17 |  await page.goto('/');await capture('landing');
+      18 |  await page.getByRole('link',{name:'Find your next moment'}).click();await capture('login');
+        at capture (/workspace/scratch/969c0570e0ac/e2e/journey.spec.ts:15:66)
+        at /workspace/scratch/969c0570e0ac/e2e/journey.spec.ts:17:23
+
+    Error Context: test-results/journey-real-booking-journey-and-accessibility-desktop-light/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-real-booking-journey-and-accessibility-desktop-light/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-real-booking-journey-and-accessibility-desktop-light/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) e2e/journey.spec.ts:5:25 › real booking journey and accessibility: desktop-dark ───────────────
+
+    Error: desktop-dark landing accessibility
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 58
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    +     "help": "Elements must meet minimum color contrast ratio thresholds",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#a47031",
+    +               "contrastRatio": 3.75,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#201f39",
+    +               "fontSize": "7.5pt (10px)",
+    +               "fontWeight": "bold",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 3.75 (foreground color: #201f39, background color: #a47031, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<div class=\"illustration-ticket\">",
+    +                 "target": Array [
+    +                   ".illustration-ticket",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.75 (foreground color: #201f39, background color: #a47031, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+    +         "html": "<span>YOU + YOUR PEOPLE</span>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".row:nth-child(4) > span",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.color",
+    +       "wcag2aa",
+    +       "wcag143",
+    +       "TTv5",
+    +       "TT13.c",
+    +       "EN-301-549",
+    +       "EN-9.1.4.3",
+    +       "ACT",
+    +       "RGAAv4",
+    +       "RGAA-3.2.1",
+    +     ],
+    +   },
+    + ]
+
+      13 |   await mkdir('docs/results',{recursive:true});await writeFile(`docs/results/accessibility-${mode.name}.json`,JSON.stringify(checks,null,2));
+      14 |   if(process.env.CAPTURE_SCREENSHOTS==='1'){await mkdir('docs/screenshots',{recursive:true});await page.screenshot({path:`docs/screenshots/${mode.name}-${name}.png`,fullPage:true,animations:'disabled'});}
+    > 15 |   expect(result.violations,`${mode.name} ${name} accessibility`).toEqual([]);
+         |                                                                  ^
+      16 |  }
+      17 |  await page.goto('/');await capture('landing');
+      18 |  await page.getByRole('link',{name:'Find your next moment'}).click();await capture('login');
+        at capture (/workspace/scratch/969c0570e0ac/e2e/journey.spec.ts:15:66)
+        at /workspace/scratch/969c0570e0ac/e2e/journey.spec.ts:17:23
+
+    Error Context: test-results/journey-real-booking-journey-and-accessibility-desktop-dark/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-real-booking-journey-and-accessibility-desktop-dark/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-real-booking-journey-and-accessibility-desktop-dark/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) e2e/journey.spec.ts:5:25 › real booking journey and accessibility: mobile-light ───────────────
+
+    Error: mobile-light landing accessibility
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 289
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    +     "help": "Elements must meet minimum color contrast ratio thresholds",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#f0eef2",
+    +               "contrastRatio": 2.75,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#918f9d",
+    +               "fontSize": "7.5pt (10px)",
+    +               "fontWeight": "normal",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 2.75 (foreground color: #918f9d, background color: #f0eef2, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<div class=\"hero-art\" style=\"opacity: 0; transform: none;\">",
+    +                 "target": Array [
+    +                   ".hero-art",
+    +                 ],
+    +               },
+    +               Object {
+    +                 "html": "<body>",
+    +                 "target": Array [
+    +                   "body",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.75 (foreground color: #918f9d, background color: #f0eef2, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +         "html": "<div class=\"art-label\">LESS SCROLLING. MORE LIVING.</div>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".art-label",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#f7ce97",
+    +               "contrastRatio": 2.14,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#918f9d",
+    +               "fontSize": "6.8pt (9px)",
+    +               "fontWeight": "bold",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 2.14 (foreground color: #918f9d, background color: #f7ce97, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<div class=\"illustration-ticket\">",
+    +                 "target": Array [
+    +                   ".illustration-ticket",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.14 (foreground color: #918f9d, background color: #f7ce97, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1",
+    +         "html": "<span class=\"eyebrow\">ADMIT ONE GREAT MEMORY</span>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".row:nth-child(1) > .eyebrow",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#f7ce97",
+    +               "contrastRatio": 2.14,
+    +               "expectedContrastRatio": "3:1",
+    +               "fgColor": "#918f9d",
+    +               "fontSize": "31.5pt (42px)",
+    +               "fontWeight": "normal",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 2.14 (foreground color: #918f9d, background color: #f7ce97, font size: 31.5pt (42px), font weight: normal). Expected contrast ratio of 3:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<div class=\"illustration-ticket\">",
+    +                 "target": Array [
+    +                   ".illustration-ticket",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.14 (foreground color: #918f9d, background color: #f7ce97, font size: 31.5pt (42px), font weight: normal). Expected contrast ratio of 3:1",
+    +         "html": "<h2>Your next<br><em>great story.</em></h2>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".illustration-ticket > h2",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#f7ce97",
+    +               "contrastRatio": 2.14,
+    +               "expectedContrastRatio": "3:1",
+    +               "fgColor": "#918f9d",
+    +               "fontSize": "31.5pt (42px)",
+    +               "fontWeight": "normal",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 2.14 (foreground color: #918f9d, background color: #f7ce97, font size: 31.5pt (42px), font weight: normal). Expected contrast ratio of 3:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<div class=\"illustration-ticket\">",
+    +                 "target": Array [
+    +                   ".illustration-ticket",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.14 (foreground color: #918f9d, background color: #f7ce97, font size: 31.5pt (42px), font weight: normal). Expected contrast ratio of 3:1",
+    +         "html": "<em>great story.</em>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".illustration-ticket > h2 > em",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#f7ce97",
+    +               "contrastRatio": 2.14,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#918f9d",
+    +               "fontSize": "7.5pt (10px)",
+    +               "fontWeight": "bold",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 2.14 (foreground color: #918f9d, background color: #f7ce97, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<div class=\"illustration-ticket\">",
+    +                 "target": Array [
+    +                   ".illustration-ticket",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.14 (foreground color: #918f9d, background color: #f7ce97, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+    +         "html": "<span>YOU + YOUR PEOPLE</span>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".row:nth-child(4) > span",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#fcfbf6",
+    +               "contrastRatio": 3.06,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#918f9d",
+    +               "fontSize": "9.8pt (13px)",
+    +               "fontWeight": "normal",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 3.06 (foreground color: #918f9d, background color: #fcfbf6, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<span class=\"art-sticker\">",
+    +                 "target": Array [
+    +                   ".art-sticker",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.06 (foreground color: #918f9d, background color: #fcfbf6, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +         "html": "<span class=\"art-sticker\">",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".art-sticker",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.color",
+    +       "wcag2aa",
+    +       "wcag143",
+    +       "TTv5",
+    +       "TT13.c",
+    +       "EN-301-549",
+    +       "EN-9.1.4.3",
+    +       "ACT",
+    +       "RGAAv4",
+    +       "RGAA-3.2.1",
+    +     ],
+    +   },
+    +   Object {
+    +     "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+    +     "help": "Scrollable region must have keyboard access",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=playwright",
+    +     "id": "scrollable-region-focusable",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "focusable-content",
+    +             "impact": "serious",
+    +             "message": "Element should have focusable content",
+    +             "relatedNodes": Array [],
+    +           },
+    +           Object {
+    +             "data": null,
+    +             "id": "focusable-element",
+    +             "impact": "serious",
+    +             "message": "Element should be focusable",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element should have focusable content
+    +   Element should be focusable",
+    +         "html": "<div class=\"category-ribbon\" aria-label=\"Event categories\">",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".category-ribbon",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.keyboard",
+    +       "wcag2a",
+    +       "wcag211",
+    +       "wcag213",
+    +       "TTv5",
+    +       "TT4.a",
+    +       "EN-301-549",
+    +       "EN-9.2.1.1",
+    +       "EN-9.2.1.3",
+    +       "RGAAv4",
+    +       "RGAA-7.3.2",
+    +     ],
+    +   },
+    + ]
+
+      13 |   await mkdir('docs/results',{recursive:true});await writeFile(`docs/results/accessibility-${mode.name}.json`,JSON.stringify(checks,null,2));
+      14 |   if(process.env.CAPTURE_SCREENSHOTS==='1'){await mkdir('docs/screenshots',{recursive:true});await page.screenshot({path:`docs/screenshots/${mode.name}-${name}.png`,fullPage:true,animations:'disabled'});}
+    > 15 |   expect(result.violations,`${mode.name} ${name} accessibility`).toEqual([]);
+         |                                                                  ^
+      16 |  }
+      17 |  await page.goto('/');await capture('landing');
+      18 |  await page.getByRole('link',{name:'Find your next moment'}).click();await capture('login');
+        at capture (/workspace/scratch/969c0570e0ac/e2e/journey.spec.ts:15:66)
+        at /workspace/scratch/969c0570e0ac/e2e/journey.spec.ts:17:23
+
+    Error Context: test-results/journey-real-booking-journey-and-accessibility-mobile-light/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-real-booking-journey-and-accessibility-mobile-light/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-real-booking-journey-and-accessibility-mobile-light/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) e2e/journey.spec.ts:5:25 › real booking journey and accessibility: mobile-dark ────────────────
+
+    Error: mobile-dark landing accessibility
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -   1
+    + Received  + 254
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    +     "help": "Elements must meet minimum color contrast ratio thresholds",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#83828f",
+    +               "contrastRatio": 4.33,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#1e1d35",
+    +               "fontSize": "7.5pt (10px)",
+    +               "fontWeight": "normal",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 4.33 (foreground color: #1e1d35, background color: #83828f, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<div class=\"hero-art\" style=\"opacity: 0; transform: none;\">",
+    +                 "target": Array [
+    +                   ".hero-art",
+    +                 ],
+    +               },
+    +               Object {
+    +                 "html": "<body>",
+    +                 "target": Array [
+    +                   "body",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 4.33 (foreground color: #1e1d35, background color: #83828f, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +         "html": "<div class=\"art-label\">LESS SCROLLING. MORE LIVING.</div>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".art-label",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#8b602e",
+    +               "contrastRatio": 2.97,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#1e1d35",
+    +               "fontSize": "6.8pt (9px)",
+    +               "fontWeight": "bold",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 2.97 (foreground color: #1e1d35, background color: #8b602e, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<div class=\"illustration-ticket\">",
+    +                 "target": Array [
+    +                   ".illustration-ticket",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.97 (foreground color: #1e1d35, background color: #8b602e, font size: 6.8pt (9px), font weight: bold). Expected contrast ratio of 4.5:1",
+    +         "html": "<span class=\"eyebrow\">ADMIT ONE GREAT MEMORY</span>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".row:nth-child(1) > .eyebrow",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#8b602e",
+    +               "contrastRatio": 2.97,
+    +               "expectedContrastRatio": "3:1",
+    +               "fgColor": "#1e1d35",
+    +               "fontSize": "31.5pt (42px)",
+    +               "fontWeight": "normal",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 2.97 (foreground color: #1e1d35, background color: #8b602e, font size: 31.5pt (42px), font weight: normal). Expected contrast ratio of 3:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<div class=\"illustration-ticket\">",
+    +                 "target": Array [
+    +                   ".illustration-ticket",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.97 (foreground color: #1e1d35, background color: #8b602e, font size: 31.5pt (42px), font weight: normal). Expected contrast ratio of 3:1",
+    +         "html": "<h2>Your next<br><em>great story.</em></h2>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".illustration-ticket > h2",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#8b602e",
+    +               "contrastRatio": 2.97,
+    +               "expectedContrastRatio": "3:1",
+    +               "fgColor": "#1e1d35",
+    +               "fontSize": "31.5pt (42px)",
+    +               "fontWeight": "normal",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 2.97 (foreground color: #1e1d35, background color: #8b602e, font size: 31.5pt (42px), font weight: normal). Expected contrast ratio of 3:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<div class=\"illustration-ticket\">",
+    +                 "target": Array [
+    +                   ".illustration-ticket",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.97 (foreground color: #1e1d35, background color: #8b602e, font size: 31.5pt (42px), font weight: normal). Expected contrast ratio of 3:1",
+    +         "html": "<em>great story.</em>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".illustration-ticket > h2 > em",
+    +         ],
+    +       },
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#8b602e",
+    +               "contrastRatio": 2.97,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#1e1d35",
+    +               "fontSize": "7.5pt (10px)",
+    +               "fontWeight": "bold",
+    +               "messageKey": null,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 2.97 (foreground color: #1e1d35, background color: #8b602e, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<div class=\"illustration-ticket\">",
+    +                 "target": Array [
+    +                   ".illustration-ticket",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 2.97 (foreground color: #1e1d35, background color: #8b602e, font size: 7.5pt (10px), font weight: bold). Expected contrast ratio of 4.5:1",
+    +         "html": "<span>YOU + YOUR PEOPLE</span>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".row:nth-child(4) > span",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.color",
+    +       "wcag2aa",
+    +       "wcag143",
+    +       "TTv5",
+    +       "TT13.c",
+    +       "EN-301-549",
+    +       "EN-9.1.4.3",
+    +       "ACT",
+    +       "RGAAv4",
+    +       "RGAA-3.2.1",
+    +     ],
+    +   },
+    +   Object {
+    +     "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+    +     "help": "Scrollable region must have keyboard access",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=playwright",
+    +     "id": "scrollable-region-focusable",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": null,
+    +             "id": "focusable-content",
+    +             "impact": "serious",
+    +             "message": "Element should have focusable content",
+    +             "relatedNodes": Array [],
+    +           },
+    +           Object {
+    +             "data": null,
+    +             "id": "focusable-element",
+    +             "impact": "serious",
+    +             "message": "Element should be focusable",
+    +             "relatedNodes": Array [],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element should have focusable content
+    +   Element should be focusable",
+    +         "html": "<div class=\"category-ribbon\" aria-label=\"Event categories\">",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".category-ribbon",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.keyboard",
+    +       "wcag2a",
+    +       "wcag211",
+    +       "wcag213",
+    +       "TTv5",
+    +       "TT4.a",
+    +       "EN-301-549",
+    +       "EN-9.2.1.1",
+    +       "EN-9.2.1.3",
+    +       "RGAAv4",
+    +       "RGAA-7.3.2",
+    +     ],
+    +   },
+    + ]
+
+      13 |   await mkdir('docs/results',{recursive:true});await writeFile(`docs/results/accessibility-${mode.name}.json`,JSON.stringify(checks,null,2));
+      14 |   if(process.env.CAPTURE_SCREENSHOTS==='1'){await mkdir('docs/screenshots',{recursive:true});await page.screenshot({path:`docs/screenshots/${mode.name}-${name}.png`,fullPage:true,animations:'disabled'});}
+    > 15 |   expect(result.violations,`${mode.name} ${name} accessibility`).toEqual([]);
+         |                                                                  ^
+      16 |  }
+      17 |  await page.goto('/');await capture('landing');
+      18 |  await page.getByRole('link',{name:'Find your next moment'}).click();await capture('login');
+        at capture (/workspace/scratch/969c0570e0ac/e2e/journey.spec.ts:15:66)
+        at /workspace/scratch/969c0570e0ac/e2e/journey.spec.ts:17:23
+
+    Error Context: test-results/journey-real-booking-journey-and-accessibility-mobile-dark/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/journey-real-booking-journey-and-accessibility-mobile-dark/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/journey-real-booking-journey-and-accessibility-mobile-dark/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    e2e/journey.spec.ts:5:25 › real booking journey and accessibility: desktop-light ───────────────
+    e2e/journey.spec.ts:5:25 › real booking journey and accessibility: desktop-dark ────────────────
+    e2e/journey.spec.ts:5:25 › real booking journey and accessibility: mobile-light ────────────────
+    e2e/journey.spec.ts:5:25 › real booking journey and accessibility: mobile-dark ─────────────────
