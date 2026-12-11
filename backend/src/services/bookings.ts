@@ -25,6 +25,8 @@ export class BookingService {
     if(!event) throw new AppError(404,'NOT_FOUND','Event not found. Please return to Explore.');
     if(event.date<=this.clock.now()) throw new AppError(409,'EVENT_STARTED','This event has already started. Choose an upcoming event.');
     if(input.tickets>event.seatsAvailable) throw new AppError(409,'SOLD_OUT','There are not enough seats left. Please choose fewer tickets.');
-    return publicBooking(await this.bookings.book(event,userId,input.tickets,this.clock.now()));
+    const booking=await this.bookings.book(event,userId,input.tickets,this.clock.now());
+    if(!booking) throw new AppError(409,'CONFLICT','Seats or event details just changed. Please refresh and try again.');
+    return publicBooking(booking);
   }
 }
