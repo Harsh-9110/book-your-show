@@ -33,6 +33,11 @@ export const errors: ErrorRequestHandler = (error, _req, res, _next) => {
       });
     return;
   }
+  if(error instanceof Prisma.PrismaClientKnownRequestError && ['P2003','P2025'].includes(error.code)) {
+    const missing=error.code==='P2025';
+    res.status(missing?404:409).json({error:{code:missing?'NOT_FOUND':'HAS_BOOKINGS',message:missing?'This item no longer exists. Please refresh.':'This event has booking history and cannot be deleted.'}});
+    return;
+  }
   if (error instanceof SyntaxError) {
     res
       .status(400)
