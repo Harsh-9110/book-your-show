@@ -42,3 +42,10 @@ it('lets admins add positive whole seats and preserves capacity',async()=>{
   for(const seats of [0,-1,0.5,'2']) expect((await api.post(`/api/events/${e.id}/add-seats`).set(auth(a.token)).send({seats})).status).toBe(422);
   expect((await api.post('/api/events/missing/add-seats').set(auth(a.token)).send({seats:2})).status).toBe(404);
 });
+it('preserves inventory on detail edits and prevents deleting booking history',async()=>{
+  const a=await actor('ADMIN');const u=await actor();const data=eventInput();const e=(await api.post('/api/events').set(auth(a.token)).send(data)).body;
+  await api.post(`/api/events/${e.id}/book`).set(auth(u.token)).send({tickets:2});
+  const edit=await api.put(`/api/events/${e.id}`).set(auth(a.token)).send({...data,name:'Renamed',seatsAvailable:20});
+  expect(edit.status).toBe(200);expect(edit.body.seatsAvailable).toBe(18);expect(edit.body.capacity).toBe(20);
+  const deleted=await api.delete(`/api/events/${e.id}`).set(auth(a.token));expect(deleted.status).toBe(409);expect(deleted.body.error.code).toBe('HAS_BOOKINGS');
+});

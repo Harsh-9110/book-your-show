@@ -1,0 +1,43 @@
+Real PostgreSQL ready on localhost:5433 (development and test databases). Ctrl+C to stop.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend@1.0.0 test
+> jest --runInBand --coverage --coverage=false
+
+PASS test/concurrency.test.ts
+PASS test/auth.test.ts
+PASS test/bookings.test.ts
+PASS test/search.test.ts
+FAIL test/events.test.ts
+  ● preserves inventory on detail edits and prevents deleting booking history
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 18
+    Received: 20
+
+      47 |   await api.post(`/api/events/${e.id}/book`).set(auth(u.token)).send({tickets:2});
+      48 |   const edit=await api.put(`/api/events/${e.id}`).set(auth(a.token)).send({...data,name:'Renamed',seatsAvailable:20});
+    > 49 |   expect(edit.status).toBe(200);expect(edit.body.seatsAvailable).toBe(18);expect(edit.body.capacity).toBe(20);
+         |                                                                  ^
+      50 |   const deleted=await api.delete(`/api/events/${e.id}`).set(auth(a.token));expect(deleted.status).toBe(409);expect(deleted.body.error.code).toBe('HAS_BOOKINGS');
+      51 | });
+      52 |
+
+      at Object.<anonymous> (test/events.test.ts:49:66)
+
+PASS test/security.test.ts
+PASS test/access.test.ts
+
+Test Suites: 1 failed, 6 passed, 7 total
+Tests:       1 failed, 65 passed, 66 total
+Snapshots:   0 total
+Time:        2.958 s, estimated 4 s
+Ran all test suites.
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /workspace/scratch/969c0570e0ac/backend
+npm error workspace backend@1.0.0
+npm error location /workspace/scratch/969c0570e0ac/backend
+npm error command failed
+npm error command sh -c jest --runInBand --coverage --coverage=false
