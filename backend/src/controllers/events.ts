@@ -3,5 +3,6 @@ import {EventService} from '../services/events';
 export class EventController {
   constructor(private service:EventService){}
   update=async(req:Request,res:Response)=>{res.json(await this.service.update(String(req.params.id),req.body));};
+  remove=async(req:Request,res:Response)=>{await this.service.remove(String(req.params.id));res.status(204).end();};
   create=async(req:Request,res:Response)=>{res.status(201).json(await this.service.create(req.body));};
 }

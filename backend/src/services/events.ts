@@ -8,6 +8,10 @@ export type EventInput=z.infer<typeof eventSchema>;
 export const publicEvent=({pricePaise,...event}:Event)=>({...event,price:pricePaise/100});
 export class EventService {
   constructor(private events:EventRepository){}
+  async remove(id:string){
+    if(!(await this.events.get(id))) throw new AppError(404,'NOT_FOUND','Event not found. Please return to Explore.');
+    await this.events.remove(id);
+  }
   async update(id:string,raw:unknown){
     const input=eventSchema.parse(raw);
     if(!(await this.events.get(id))) throw new AppError(404,'NOT_FOUND','Event not found. Please return to Explore.');
