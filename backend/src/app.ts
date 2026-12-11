@@ -1,3 +1,5 @@
+import {Clock,systemClock} from './clock';
+import {SearchService} from './services/search';
 import {PrismaEvents} from './repositories/events';
 import {EventService} from './services/events';
 import {EventController} from './controllers/events';
@@ -12,7 +14,7 @@ import {PrismaUsers} from './repositories/users';
 import {AuthService} from './services/auth';
 import {AuthController} from './controllers/auth';
 import {authRoutes} from './routes/auth';
-export function createApp() {
+export function createApp(options:{clock?:Clock}={}) {
   const app = express();
   app.set('trust proxy',1);
   app.use(helmet());
@@ -24,7 +26,7 @@ export function createApp() {
   app.post(['/api/events','/api/events/:id/add-seats'],adminOnly);
   app.put('/api/events/:id',adminOnly);
   app.delete('/api/events/:id',adminOnly);
-  app.use('/api/events',eventRoutes(new EventController(new EventService(new PrismaEvents()))));
+  app.use('/api/events',eventRoutes(new EventController(new EventService(new PrismaEvents()),new SearchService(new PrismaEvents(),options.clock ?? systemClock))));
   app.use(errors);
   return app;
 }
