@@ -55,9 +55,10 @@ export async function seedDemo(
   for (let i = 0; i < 20; i++) {
     const date = new Date(clock.now().getTime() + (i + 1) * 86400000);
     date.setUTCHours(12, 30, 0, 0);
+    const code = `MELA-${String(i + 1).padStart(3, '0')}`;
     const seats = [5, 80, 120, 0, 240][i % 5];
     await db.event.upsert({
-      where: { code: `MELA-${String(i + 1).padStart(3, '0')}` },
+      where: { code },
       update: {},
       create: {
         code: `MELA-${String(i + 1).padStart(3, '0')}`,
@@ -70,5 +71,7 @@ export async function seedDemo(
         capacity: Math.max(seats, 40),
       },
     });
+    // Refresh unbooked demos only; never rewrite a real attendee's event date.
+    await db.event.updateMany({where:{code,date:{lte:clock.now()},bookings:{none:{}}},data:{date}});
   }
 }
