@@ -1,0 +1,34 @@
+Real PostgreSQL ready on localhost:5433 (development and test databases). Ctrl+C to stop.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend@1.0.0 test
+> jest --runInBand --coverage --coverage=false
+
+FAIL test/smart-search.test.ts
+  ● Test suite failed to run
+
+    [96mtest/smart-search.test.ts[0m:[93m9[0m:[93m23[0m - [91merror[0m[90m TS2559: [0mType '{ ai: { parse: Mock<any, any, any>; }; }' has no properties in common with type '{ clock?: Clock | undefined; }'.
+
+    [7m9[0m   const app=createApp({...{ai}});
+    [7m [0m [91m                      ~~~~~~~~~[0m
+
+PASS test/events.test.ts
+PASS test/auth.test.ts
+PASS test/bookings.test.ts
+PASS test/security.test.ts
+PASS test/concurrency.test.ts
+PASS test/search.test.ts
+PASS test/access.test.ts
+
+Test Suites: 1 failed, 7 passed, 8 total
+Tests:       66 passed, 66 total
+Snapshots:   0 total
+Time:        2.651 s, estimated 4 s
+Ran all test suites.
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /workspace/scratch/969c0570e0ac/backend
+npm error workspace backend@1.0.0
+npm error location /workspace/scratch/969c0570e0ac/backend
+npm error command failed
+npm error command sh -c jest --runInBand --coverage --coverage=false
