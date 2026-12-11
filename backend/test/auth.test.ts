@@ -10,3 +10,5 @@ describe('registration',()=>{
     expect(response.body.token).toEqual(expect.any(String));
   });
 });
+import {db} from '../src/repositories/database';
+afterAll(()=>db.$disconnect());

@@ -1,0 +1,51 @@
+Real PostgreSQL ready on localhost:5433 (development and test databases). Ctrl+C to stop.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "book_your_show", schema "public" at "localhost:5433"
+
+Applying migration `20261211071857_users`
+
+The following migration(s) have been created and applied from new schema changes:
+
+prisma/migrations/
+  └─ 20261211071857_users/
+    └─ migration.sql
+
+Your database is now in sync with your schema.
+
+Running generate... (Use --skip-generate to skip the generators)
+[2K[1A[2K[GRunning generate... - Prisma Client
+[2K[1A[2K[G✔ Generated Prisma Client (v6.19.3) to ./../node_modules/@prisma/client in 74ms
+
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "book_your_show_test", schema "public" at "localhost:5433"
+
+1 migration found in prisma/migrations
+
+Applying migration `20261211071857_users`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261211071857_users/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend@1.0.0 test
+> jest --runInBand --coverage --coverage=false
+
+PASS test/auth.test.ts
+  registration
+    ✓ creates a student and returns a one-hour token without exposing their password (158 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        1.807 s
+Ran all test suites.
