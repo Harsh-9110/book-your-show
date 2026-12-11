@@ -1,0 +1,56 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend@1.0.0 test
+> vitest run --coverage --coverage.enabled=false
+
+
+ RUN  v3.2.7 /workspace/scratch/969c0570e0ac/frontend
+
+ ✓ src/resilience.test.tsx (3 tests) 53ms
+ ✓ src/my-bookings.test.tsx (2 tests) 172ms
+ ✓ src/booking.test.tsx (3 tests) 246ms
+ ✓ src/smart-search.test.tsx (2 tests) 335ms
+ ✓ src/auth.test.tsx (3 tests) 488ms
+ ✓ src/admin.test.tsx (2 tests) 617ms
+   ✓ validates the create form and saves an event  424ms
+ ✓ src/explore.test.tsx (4 tests) 479ms
+ ✓ src/app.test.tsx (2 tests) 443ms
+   ✓ protects private pages and signs in to the event dashboard  430ms
+ ❯ src/polish.test.tsx (2 tests | 1 failed) 78ms
+   × follows system theme changes until the user chooses a theme 20ms
+     → changed is not a function
+   ✓ keeps keyboard focus inside a dialog and restores it when closed 58ms
+ ✓ src/landing.test.tsx (2 tests) 86ms
+ ✓ src/ticket.test.tsx (2 tests) 75ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/polish.test.tsx > follows system theme changes until the user chooses a theme
+TypeError: changed is not a function
+ ❯ src/polish.test.tsx:10:33
+      8|  localStorage.clear();let changed!:(event:{matches:boolean})=>void;
+      9|  vi.stubGlobal('matchMedia',()=>({matches:false,addEventListener:(_nam…
+     10|  render(<ThemeToggle/>);act(()=>changed({matches:true}));expect(docume…
+       |                                 ^
+     11|  await userEvent.click(screen.getByRole('button',{name:'Switch to ligh…
+     12| });
+ ❯ ../node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act ../node_modules/react/cjs/react.development.js:890:22
+ ❯ ../node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/polish.test.tsx:10:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 26 passed (27)
+   Start at  19:33:41
+   Duration  2.24s (transform 645ms, setup 1.28s, collect 3.21s, tests 3.07s, environment 4.49s, prepare 886ms)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /workspace/scratch/969c0570e0ac/frontend
+npm error workspace frontend@1.0.0
+npm error location /workspace/scratch/969c0570e0ac/frontend
+npm error command failed
+npm error command sh -c vitest run --coverage --coverage.enabled=false
