@@ -1,0 +1,46 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontend@1.0.0 test
+> vitest run --coverage --coverage.enabled=false
+
+
+ RUN  v3.2.7 /workspace/scratch/969c0570e0ac/frontend
+
+ ✓ src/landing.test.tsx (2 tests) 95ms
+ ✓ src/auth.test.tsx (3 tests) 318ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/explore.test.tsx [ src/explore.test.tsx ]
+Error: Failed to resolve import "./pages/Explore" from "src/explore.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /workspace/scratch/969c0570e0ac/frontend/src/explore.test.tsx:5:22
+  4  |  import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+  5  |  import { it, expect, vi, afterEach } from "vitest";
+  6  |  import { Explore } from "./pages/Explore";
+     |                           ^
+  7  |  import { EventCard } from "./components/EventCard";
+  8  |  export const event = { id: "1", code: "LIVE", name: "Saffron Sessions", venue: "Campus lawns", category: "concert", date: "2035-01-10T18:00:00Z", price: 499, seatsAvailable: 5, capacity: 100 };
+ ❯ TransformPluginContext._formatLog ../node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42852:41
+ ❯ TransformPluginContext.error ../node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42849:16
+ ❯ normalizeUrl ../node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40826:23
+ ❯ ../node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40945:37
+ ❯ TransformPluginContext.transform ../node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:40872:7
+ ❯ EnvironmentPluginContainer.transform ../node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:42647:18
+ ❯ loadAndTransform ../node_modules/vite/dist/node/chunks/dep-Cohbwjf9.js:36059:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  5 passed (5)
+   Start at  07:35:39
+   Duration  905ms (transform 90ms, setup 181ms, collect 380ms, tests 413ms, environment 573ms, prepare 136ms)
+
+npm error Lifecycle script `test` failed with error:
+npm error code 1
+npm error path /workspace/scratch/969c0570e0ac/frontend
+npm error workspace frontend@1.0.0
+npm error location /workspace/scratch/969c0570e0ac/frontend
+npm error command failed
+npm error command sh -c vitest run --coverage --coverage.enabled=false
