@@ -11,6 +11,9 @@ import {
 import { api } from '../lib/api';
 import { Event, EventPage, categories } from '../lib/types';
 import { EventCard } from '../components/EventCard';
+function indiaCalendarDate(value: string | number | undefined) {
+  return value ? new Date(new Date(value).getTime() + 330 * 60000).toISOString().slice(0, 10) : '';
+}
 export function Explore({
   onBook,
   onSmartSearch,
@@ -148,11 +151,11 @@ export function Explore({
           </label>
           <label>
             From date
-            <input name="dateFrom" type="date" />
+            <input name="dateFrom" type="date" defaultValue={indiaCalendarDate(filters.dateFrom)} />
           </label>
           <label>
             To date
-            <input name="dateTo" type="date" />
+            <input name="dateTo" type="date" defaultValue={indiaCalendarDate(filters.dateTo)} />
           </label>
           <label>
             Sort events
