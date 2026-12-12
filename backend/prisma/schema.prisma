@@ -1,42 +1,46 @@
 generator client {
   provider = "prisma-client-js"
 }
+
 datasource db {
-  provider = "postgresql"
-  url = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
   directUrl = env("DIRECT_URL")
 }
+
 model User {
-  bookings Booking[]
-  id String @id @default(uuid())
-  name String
-  email String @unique
+  bookings     Booking[]
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
   passwordHash String
-  role String @default("USER")
+  role         String    @default("USER")
 }
+
 model Event {
-  bookings Booking[]
-  id String @id @default(uuid())
-  code String @unique
-  name String
-  venue String
-  category String
-  date DateTime @db.Timestamptz(3)
-  pricePaise Int
+  bookings       Booking[]
+  id             String    @id @default(uuid())
+  code           String    @unique
+  name           String
+  venue          String
+  category       String
+  date           DateTime  @db.Timestamptz(3)
+  pricePaise     Int
   seatsAvailable Int
-  capacity Int
+  capacity       Int
 }
 
 model Booking {
-  id String @id @default(uuid())
-  userId String
-  user User @relation(fields:[userId],references:[id])
-  eventId String
-  event Event @relation(fields:[eventId],references:[id])
-  tickets Int
+  id             String   @id @default(uuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id])
+  eventId        String
+  event          Event    @relation(fields: [eventId], references: [id])
+  tickets        Int
   unitPricePaise Int
-  totalPaise BigInt
-  createdAt DateTime @db.Timestamptz(3)
-  status String @default("CONFIRMED")
-  @@index([userId,createdAt])
+  totalPaise     BigInt
+  createdAt      DateTime @db.Timestamptz(3)
+  status         String   @default("CONFIRMED")
+
+  @@index([userId, createdAt])
 }

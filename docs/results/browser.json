@@ -121,12 +121,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4968,
+                  "duration": 4833,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T19:40:25.976Z",
+                  "startTime": "2026-12-12T00:40:56.868Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -136,8 +136,8 @@
           ],
           "id": "bf222bad70f76648f722-4fc3346f9f3a455c92c2",
           "file": "journey.spec.ts",
-          "line": 5,
-          "column": 25
+          "line": 11,
+          "column": 3
         },
         {
           "title": "real booking journey and accessibility: desktop-dark",
@@ -155,12 +155,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 4587,
+                  "duration": 4916,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T19:40:30.985Z",
+                  "startTime": "2026-12-12T00:41:02.528Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -170,8 +170,8 @@
           ],
           "id": "bf222bad70f76648f722-e9018f727ab010dd3746",
           "file": "journey.spec.ts",
-          "line": 5,
-          "column": 25
+          "line": 11,
+          "column": 3
         },
         {
           "title": "real booking journey and accessibility: mobile-light",
@@ -189,12 +189,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9327,
+                  "duration": 9336,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T19:40:35.576Z",
+                  "startTime": "2026-12-12T00:41:07.448Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -204,8 +204,8 @@
           ],
           "id": "bf222bad70f76648f722-f0f6a385faa068f5ea80",
           "file": "journey.spec.ts",
-          "line": 5,
-          "column": 25
+          "line": 11,
+          "column": 3
         },
         {
           "title": "real booking journey and accessibility: mobile-dark",
@@ -223,12 +223,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9114,
+                  "duration": 9336,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T19:40:44.905Z",
+                  "startTime": "2026-12-12T00:41:16.786Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -238,16 +238,16 @@
           ],
           "id": "bf222bad70f76648f722-653262b787852615eb68",
           "file": "journey.spec.ts",
-          "line": 5,
-          "column": 25
+          "line": 11,
+          "column": 3
         }
       ]
     }
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-11T19:40:24.288Z",
-    "duration": 29791.801,
+    "startTime": "2026-12-12T00:40:54.457Z",
+    "duration": 31725.495,
     "expected": 4,
     "skipped": 0,
     "unexpected": 0,
