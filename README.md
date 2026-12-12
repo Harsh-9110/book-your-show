@@ -206,6 +206,8 @@ npm run verify
 
 `npm run report` executes both suites, respects the backend coverage gate and writes [docs/TEST_REPORT.md](docs/TEST_REPORT.md) from actual JSON results. It exits unsuccessfully if either suite or coverage gate fails. The backend enforces **90% lines and branches**. The report contains the measured counts, coverage and timestamps; no passing CI badge or deployment is claimed without a real run.
 
+Latest recorded suite run (**2026-12-12T00:42:17.877Z**): **89 backend tests and 30 frontend tests passed**, with no failures or skips. Backend measured coverage: **100% lines, 100% branches**, excluding the process bootstrap as explained in the report. Lint, typecheck and both builds also passed. [Final verification logs](docs/verification) include a clean dependency install and an empty-database migration/compiled-server smoke check. These are local results, not a hosted deployment claim.
+
 For browser journeys and screenshots, first migrate/seed the **development** database. Set screenshot credentials to the actual seed values:
 
 ```bash

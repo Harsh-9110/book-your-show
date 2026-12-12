@@ -2,17 +2,19 @@ DELETE BEFORE SUBMITTING
 
 # Status
 
-Phases 0–8 implemented. Backend: 89 passing tests at the last focused run; frontend: 27 passing tests. Both production builds have run successfully once; final verification is still pending. Browser journeys and accessibility are currently being checked in four display modes. No deployment exists.
+Phases 0–10 are implemented and locally verified. The final clean-install run passed lint, TypeScript checks, all 89 backend tests, all 30 frontend tests and both production builds. Measured backend coverage was 100% lines and branches; frontend coverage was 91.74% lines and 85.63% branches. Four real Chromium journeys passed, with 32 screenshots and 32 automated accessibility page checks reporting no violations. See docs/TEST_REPORT.md for actual timestamps, source revision and measurement scope.
 
-Next steps: finish browser accessibility fixes, regenerate real screenshots, finish README and this document, run npm run verify, check Git messages and save a Git bundle. Never claim hosted CI or deployment has run until there is evidence.
+All three migrations applied to an empty release-check database. The seed created its demo data, and the compiled production server passed health, authentication protection, login, event listing and Swagger checks. Raw final logs are in docs/verification. No hosted deployment or GitHub Actions run exists. No live Gemini inference was attempted. The mixed commit described below is a real deviation from the requested test-only/implementation-only commit discipline; do not describe the process as perfect.
+
+Implementation is complete. The exact next step for Harsh is to clone the supplied Git bundle, review README.md and docs/TEST_REPORT.md, export the complete original AI sessions into prompts/, write the personal reflection, and push the full history to a new GitHub repository. Follow the deployment guide, verify the live application, paste its actual URL, and remove this file from the submission checkout. Do not squash or rewrite the history.
 
 # Decisions made without asking
 
 - The supplied workspace had no Git repository and no files. Initialized a fresh main branch.
 - Git author is OpenAI Codex, because no human Git identity was configured. Every commit includes factual AI attribution and the requested co-author trailer, with two blank lines before it. History will not be rewritten.
 - Brand is BOOK-YOUR-SHOW; Mela (Hindi for a gathering) is its design concept, addressing the README wording.
-- Use Node 22+; Prisma 6 for the explicit pooled URL/directUrl configuration. PostgreSQL 17 in Docker/CI.
-- System package installation is unavailable. Trying a real PostgreSQL binary supplied by embedded-postgres for local verification; this is not an in-memory substitute.
+- Use Node 24 (22–24 supported); Prisma 6 for the explicit pooled URL/directUrl configuration. PostgreSQL 17 in Docker/CI.
+- System package installation is unavailable. Used a real PostgreSQL binary supplied by embedded-postgres for local verification; this is not an in-memory substitute.
 - Auth tokens will stay in memory (sign in again after refresh), avoiding persistent browser token storage.
 - Tests use a dedicated database; never point TEST_DATABASE_URL at a database containing important data.
 - Local commits use scripts/commit.sh to preserve exact message spacing and deliberately permit failing test commits. Final lint/typecheck/test/build remain mandatory; ordinary user commits use Husky.
@@ -131,3 +133,5 @@ Imagine five chairs remain in a college auditorium. If twenty volunteers each lo
 25. **What remains beyond this kata?** Hosted deployment verification, real account-specific Gemini access, payments, admission verification, password recovery, monitoring and a full manual accessibility audit are not claimed.
 
 Deleting this file from the final checkout does not erase older Git versions. It contains no live credentials; preserve the TDD history instead of rewriting commits to hide the notes.
+
+- Final discovery regressions keep removed filters out of form fields and retain India calendar dates when combining filters.

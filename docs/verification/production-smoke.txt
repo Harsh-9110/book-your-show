@@ -1,0 +1,59 @@
+Real PostgreSQL ready on localhost:5433 (development and test databases). Ctrl+C to stop.
+Created empty release-check database.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> book-your-show@1.0.0 db:migrate
+> npm run db:migrate -w backend
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend@1.0.0 db:migrate
+> prisma migrate deploy
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "book_your_show_release_check", schema "public" at "localhost:5433"
+
+3 migrations found in prisma/migrations
+
+Applying migration `20261211071857_users`
+Applying migration `20261211072138_events`
+Applying migration `20261211072458_bookings`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261211071857_users/
+    └─ migration.sql
+  └─ 20261211072138_events/
+    └─ migration.sql
+  └─ 20261211072458_bookings/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> book-your-show@1.0.0 seed
+> npm run seed -w backend
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend@1.0.0 seed
+> node --import tsx prisma/seed.ts
+
+Demo users and events are ready.
+Compiled production server: health, auth protection, seeded login, 20 events and Swagger passed.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> backend@1.0.0 start
+> prisma migrate deploy && node dist/server.js
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "book_your_show_release_check", schema "public" at "localhost:5433"
+
+3 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+BOOK-YOUR-SHOW API is ready.
