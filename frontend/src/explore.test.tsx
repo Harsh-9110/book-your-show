@@ -23,3 +23,12 @@ it('combines category price date and sort controls and supports the next page',a
  await userEvent.click(screen.getByText('More filters'));await userEvent.type(screen.getByLabelText('Maximum price'),'500');await userEvent.selectOptions(screen.getByLabelText('Sort events'),'price');await userEvent.click(screen.getByRole('button',{name:'Apply filters'}));
  expect(fetch).toHaveBeenLastCalledWith(expect.stringContaining('maxPrice=500'),expect.any(Object));await userEvent.click(screen.getByRole('button',{name:'Next page'}));expect(fetch).toHaveBeenLastCalledWith(expect.stringContaining('page=2'),expect.any(Object));
 });
+it('clears removed filters from their inputs so a later submit does not restore them',async()=>{
+ const fetch=vi.fn().mockResolvedValue({ok:true,status:200,json:async()=>({items:[event],total:1,page:1,limit:12})});vi.stubGlobal('fetch',fetch);
+ render(<QueryClientProvider client={new QueryClient()}><Explore initialFilters={{q:'Campus',maxPrice:500}} onBook={vi.fn()} onSmartSearch={vi.fn()}/></QueryClientProvider>);
+ await screen.findByText('Saffron Sessions');await userEvent.click(screen.getByText('More filters'));
+ expect(screen.getByRole('searchbox')).toHaveValue('Campus');expect(screen.getByLabelText('Maximum price')).toHaveValue(500);
+ await userEvent.click(screen.getByRole('button',{name:'Remove q filter'}));expect(screen.getByRole('searchbox')).toHaveValue('');
+ await userEvent.click(screen.getByRole('button',{name:'Remove maxPrice filter'}));expect(screen.getByLabelText('Maximum price')).toHaveValue(null);
+ await userEvent.click(screen.getByRole('button',{name:'Apply filters'}));expect(fetch.mock.lastCall?.[0]).not.toContain('maxPrice=500');expect(fetch.mock.lastCall?.[0]).not.toContain('q=Campus');
+});
