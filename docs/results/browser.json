@@ -121,12 +121,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5969,
+                  "duration": 4968,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T19:38:14.215Z",
+                  "startTime": "2026-12-11T19:40:25.976Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -155,12 +155,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 5578,
+                  "duration": 4587,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T19:38:20.280Z",
+                  "startTime": "2026-12-11T19:40:30.985Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -189,12 +189,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9910,
+                  "duration": 9327,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T19:38:25.861Z",
+                  "startTime": "2026-12-11T19:40:35.576Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -223,12 +223,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 9766,
+                  "duration": 9114,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-12-11T19:38:35.773Z",
+                  "startTime": "2026-12-11T19:40:44.905Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -246,8 +246,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-11T19:38:11.942Z",
-    "duration": 33640.674,
+    "startTime": "2026-12-11T19:40:24.288Z",
+    "duration": 29791.801,
     "expected": 4,
     "skipped": 0,
     "unexpected": 0,

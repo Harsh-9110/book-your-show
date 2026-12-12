@@ -17,12 +17,12 @@
   {
     "page": "booking-sheet",
     "violations": [],
-    "passes": 25
+    "passes": 20
   },
   {
     "page": "digital-ticket",
     "violations": [],
-    "passes": 26
+    "passes": 22
   },
   {
     "page": "bookings",
@@ -32,7 +32,7 @@
   {
     "page": "smart-search",
     "violations": [],
-    "passes": 23
+    "passes": 22
   },
   {
     "page": "admin",

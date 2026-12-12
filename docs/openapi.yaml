@@ -1,1510 +1,1563 @@
 {
-  "openapi": "3.0.3",
-  "info": {
-    "title": "BOOK-YOUR-SHOW API",
-    "version": "1.0.0",
-    "description": "Protected event discovery and transactional ticket booking. Prices in INR, timestamps UTC. Authentication tokens expire after one hour."
-  },
-  "servers": [
+  'openapi': '3.0.3',
+  'info':
     {
-      "url": "/api"
-    }
-  ],
-  "security": [
+      'title': 'BOOK-YOUR-SHOW API',
+      'version': '1.0.0',
+      'description': 'Protected event discovery and transactional ticket booking. Prices in INR, timestamps UTC. Authentication tokens expire after one hour.',
+    },
+  'servers': [{ 'url': '/api' }],
+  'security': [{ 'bearerAuth': [] }],
+  'paths':
     {
-      "bearerAuth": []
-    }
-  ],
-  "paths": {
-    "/auth/register": {
-      "post": {
-        "summary": "Register a student",
-        "responses": {
-          "201": {
-            "description": "Success"
-          },
-          "400": {
-            "description": "Malformed JSON",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Sign in required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Not permitted",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict with current state",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Invalid input",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too many requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
+      '/auth/register':
+        {
+          'post':
+            {
+              'summary': 'Register a student',
+              'responses':
+                {
+                  '201':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Session' } },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Malformed JSON',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Sign in required',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Not permitted',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Not found',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Conflict with current state',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Invalid input',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '429':
+                    {
+                      'description': 'Too many requests',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    {
+                      'application/json':
+                        {
+                          'schema':
+                            {
+                              'type': 'object',
+                              'required': ['name', 'email', 'password'],
+                              'additionalProperties': false,
+                              'properties':
+                                {
+                                  'name': { 'type': 'string' },
+                                  'email': { 'type': 'string', 'format': 'email' },
+                                  'password':
+                                    {
+                                      'type': 'string',
+                                      'minLength': 8,
+                                      'maxLength': 72,
+                                      'description': 'Uppercase, lowercase and number required',
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+              'security': [],
+            },
         },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "name",
-                  "email",
-                  "password"
-                ],
-                "additionalProperties": false,
-                "properties": {
-                  "name": {
-                    "type": "string"
+      '/auth/login':
+        {
+          'post':
+            {
+              'summary': 'Sign in',
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Session' } },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Malformed JSON',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Sign in required',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Not permitted',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Not found',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Conflict with current state',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Invalid input',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '429':
+                    {
+                      'description': 'Too many requests',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    {
+                      'application/json':
+                        {
+                          'schema':
+                            {
+                              'type': 'object',
+                              'required': ['email', 'password'],
+                              'properties':
+                                { 'email': { 'type': 'string' }, 'password': { 'type': 'string' } },
+                            },
+                        },
+                    },
+                },
+              'security': [],
+            },
+        },
+      '/events':
+        {
+          'post':
+            {
+              'summary': 'Create an event (admin)',
+              'responses':
+                {
+                  '201':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Event' } },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Malformed JSON',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Sign in required',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Not permitted',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Not found',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Conflict with current state',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Invalid input',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '429':
+                    {
+                      'description': 'Too many requests',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    {
+                      'application/json':
+                        { 'schema': { '$ref': '#/components/schemas/EventInput' } },
+                    },
+                },
+            },
+          'get':
+            {
+              'summary': 'List upcoming events',
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/EventPage' } },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Malformed JSON',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Sign in required',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Not permitted',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Not found',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Conflict with current state',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Invalid input',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '429':
+                    {
+                      'description': 'Too many requests',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'parameters':
+                [
+                  {
+                    'name': 'q',
+                    'in': 'query',
+                    'schema': { 'type': 'string' },
+                    'description': 'Keyword in name or venue',
                   },
-                  "email": {
-                    "type": "string",
-                    "format": "email"
+                  {
+                    'name': 'name',
+                    'in': 'query',
+                    'schema': { 'type': 'string' },
+                    'description': 'Case-insensitive substring',
                   },
-                  "password": {
-                    "type": "string",
-                    "minLength": 8,
-                    "maxLength": 72,
-                    "description": "Uppercase, lowercase and number required"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": []
-      }
-    },
-    "/auth/login": {
-      "post": {
-        "summary": "Sign in",
-        "responses": {
-          "200": {
-            "description": "Success"
-          },
-          "400": {
-            "description": "Malformed JSON",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Sign in required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Not permitted",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict with current state",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Invalid input",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too many requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "email",
-                  "password"
-                ],
-                "properties": {
-                  "email": {
-                    "type": "string"
+                  {
+                    'name': 'venue',
+                    'in': 'query',
+                    'schema': { 'type': 'string' },
+                    'description': 'Case-insensitive substring',
                   },
-                  "password": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "security": []
-      }
-    },
-    "/events": {
-      "post": {
-        "summary": "Create an event (admin)",
-        "responses": {
-          "201": {
-            "description": "Success"
-          },
-          "400": {
-            "description": "Malformed JSON",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Sign in required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Not permitted",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict with current state",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Invalid input",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too many requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/EventInput"
-              }
-            }
-          }
-        }
-      },
-      "get": {
-        "summary": "List upcoming events",
-        "responses": {
-          "200": {
-            "description": "Success"
-          },
-          "400": {
-            "description": "Malformed JSON",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Sign in required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Not permitted",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict with current state",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Invalid input",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too many requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "q",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Keyword in name or venue"
-          },
-          {
-            "name": "name",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Case-insensitive substring"
-          },
-          {
-            "name": "venue",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Case-insensitive substring"
-          },
-          {
-            "name": "category",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "concert, conference, sports, theatre, festival"
-          },
-          {
-            "name": "dateFrom",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "ISO timestamp with timezone"
-          },
-          {
-            "name": "dateTo",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "ISO timestamp with timezone"
-          },
-          {
-            "name": "minPrice",
-            "in": "query",
-            "schema": {
-              "type": "number"
-            },
-            "description": "INR inclusive minimum"
-          },
-          {
-            "name": "maxPrice",
-            "in": "query",
-            "schema": {
-              "type": "number"
-            },
-            "description": "INR inclusive maximum"
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "schema": {
-              "type": "integer"
-            },
-            "description": "Default 1"
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "schema": {
-              "type": "integer"
-            },
-            "description": "1\u2013100, default 12"
-          },
-          {
-            "name": "sort",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "date, price or name"
-          },
-          {
-            "name": "order",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "asc or desc"
-          }
-        ]
-      }
-    },
-    "/events/search": {
-      "get": {
-        "summary": "Search upcoming events",
-        "responses": {
-          "200": {
-            "description": "Success"
-          },
-          "400": {
-            "description": "Malformed JSON",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Sign in required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Not permitted",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict with current state",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Invalid input",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too many requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "q",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Keyword in name or venue"
-          },
-          {
-            "name": "name",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Case-insensitive substring"
-          },
-          {
-            "name": "venue",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Case-insensitive substring"
-          },
-          {
-            "name": "category",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "concert, conference, sports, theatre, festival"
-          },
-          {
-            "name": "dateFrom",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "ISO timestamp with timezone"
-          },
-          {
-            "name": "dateTo",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "ISO timestamp with timezone"
-          },
-          {
-            "name": "minPrice",
-            "in": "query",
-            "schema": {
-              "type": "number"
-            },
-            "description": "INR inclusive minimum"
-          },
-          {
-            "name": "maxPrice",
-            "in": "query",
-            "schema": {
-              "type": "number"
-            },
-            "description": "INR inclusive maximum"
-          },
-          {
-            "name": "page",
-            "in": "query",
-            "schema": {
-              "type": "integer"
-            },
-            "description": "Default 1"
-          },
-          {
-            "name": "limit",
-            "in": "query",
-            "schema": {
-              "type": "integer"
-            },
-            "description": "1\u2013100, default 12"
-          },
-          {
-            "name": "sort",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "date, price or name"
-          },
-          {
-            "name": "order",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "asc or desc"
-          }
-        ]
-      }
-    },
-    "/events/smart-search": {
-      "get": {
-        "summary": "Extract filters with AI; falls back to keyword search",
-        "responses": {
-          "200": {
-            "description": "Success"
-          },
-          "400": {
-            "description": "Malformed JSON",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Sign in required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Not permitted",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict with current state",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Invalid input",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too many requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "q",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 200
-            }
-          }
-        ]
-      }
-    },
-    "/events/{id}": {
-      "put": {
-        "summary": "Edit event details (admin)",
-        "responses": {
-          "200": {
-            "description": "Success"
-          },
-          "400": {
-            "description": "Malformed JSON",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Sign in required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Not permitted",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict with current state",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Invalid input",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too many requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/EventInput"
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ]
-      },
-      "delete": {
-        "summary": "Delete an event without booking history (admin)",
-        "responses": {
-          "204": {
-            "description": "Success"
-          },
-          "400": {
-            "description": "Malformed JSON",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Sign in required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Not permitted",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict with current state",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Invalid input",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too many requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ]
-      }
-    },
-    "/events/{id}/book": {
-      "post": {
-        "summary": "Book tickets atomically",
-        "responses": {
-          "201": {
-            "description": "Success"
-          },
-          "400": {
-            "description": "Malformed JSON",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Sign in required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Not permitted",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict with current state",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Invalid input",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too many requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "tickets"
+                  {
+                    'name': 'category',
+                    'in': 'query',
+                    'schema': { 'type': 'string' },
+                    'description': 'concert, conference, sports, theatre, festival',
+                  },
+                  {
+                    'name': 'dateFrom',
+                    'in': 'query',
+                    'schema': { 'type': 'string' },
+                    'description': 'ISO timestamp with timezone',
+                  },
+                  {
+                    'name': 'dateTo',
+                    'in': 'query',
+                    'schema': { 'type': 'string' },
+                    'description': 'ISO timestamp with timezone',
+                  },
+                  {
+                    'name': 'minPrice',
+                    'in': 'query',
+                    'schema': { 'type': 'number' },
+                    'description': 'INR inclusive minimum',
+                  },
+                  {
+                    'name': 'maxPrice',
+                    'in': 'query',
+                    'schema': { 'type': 'number' },
+                    'description': 'INR inclusive maximum',
+                  },
+                  {
+                    'name': 'page',
+                    'in': 'query',
+                    'schema': { 'type': 'integer' },
+                    'description': 'Default 1',
+                  },
+                  {
+                    'name': 'limit',
+                    'in': 'query',
+                    'schema': { 'type': 'integer' },
+                    'description': "1\u2013100, default 12",
+                  },
+                  {
+                    'name': 'sort',
+                    'in': 'query',
+                    'schema': { 'type': 'string' },
+                    'description': 'date, price or name',
+                  },
+                  {
+                    'name': 'order',
+                    'in': 'query',
+                    'schema': { 'type': 'string' },
+                    'description': 'asc or desc',
+                  },
                 ],
-                "properties": {
-                  "tickets": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 1000000
-                  }
-                }
-              }
-            }
-          }
+            },
         },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ]
-      }
-    },
-    "/events/{id}/add-seats": {
-      "post": {
-        "summary": "Add seats (admin)",
-        "responses": {
-          "200": {
-            "description": "Success"
-          },
-          "400": {
-            "description": "Malformed JSON",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Sign in required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Not permitted",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict with current state",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Invalid input",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too many requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "seats"
+      '/events/search':
+        {
+          'get':
+            {
+              'summary': 'Search upcoming events',
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/EventPage' } },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Malformed JSON',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Sign in required',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Not permitted',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Not found',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Conflict with current state',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Invalid input',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '429':
+                    {
+                      'description': 'Too many requests',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'parameters':
+                [
+                  {
+                    'name': 'q',
+                    'in': 'query',
+                    'schema': { 'type': 'string' },
+                    'description': 'Keyword in name or venue',
+                  },
+                  {
+                    'name': 'name',
+                    'in': 'query',
+                    'schema': { 'type': 'string' },
+                    'description': 'Case-insensitive substring',
+                  },
+                  {
+                    'name': 'venue',
+                    'in': 'query',
+                    'schema': { 'type': 'string' },
+                    'description': 'Case-insensitive substring',
+                  },
+                  {
+                    'name': 'category',
+                    'in': 'query',
+                    'schema': { 'type': 'string' },
+                    'description': 'concert, conference, sports, theatre, festival',
+                  },
+                  {
+                    'name': 'dateFrom',
+                    'in': 'query',
+                    'schema': { 'type': 'string' },
+                    'description': 'ISO timestamp with timezone',
+                  },
+                  {
+                    'name': 'dateTo',
+                    'in': 'query',
+                    'schema': { 'type': 'string' },
+                    'description': 'ISO timestamp with timezone',
+                  },
+                  {
+                    'name': 'minPrice',
+                    'in': 'query',
+                    'schema': { 'type': 'number' },
+                    'description': 'INR inclusive minimum',
+                  },
+                  {
+                    'name': 'maxPrice',
+                    'in': 'query',
+                    'schema': { 'type': 'number' },
+                    'description': 'INR inclusive maximum',
+                  },
+                  {
+                    'name': 'page',
+                    'in': 'query',
+                    'schema': { 'type': 'integer' },
+                    'description': 'Default 1',
+                  },
+                  {
+                    'name': 'limit',
+                    'in': 'query',
+                    'schema': { 'type': 'integer' },
+                    'description': "1\u2013100, default 12",
+                  },
+                  {
+                    'name': 'sort',
+                    'in': 'query',
+                    'schema': { 'type': 'string' },
+                    'description': 'date, price or name',
+                  },
+                  {
+                    'name': 'order',
+                    'in': 'query',
+                    'schema': { 'type': 'string' },
+                    'description': 'asc or desc',
+                  },
                 ],
-                "properties": {
-                  "seats": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 1000000
-                  }
-                }
-              }
-            }
-          }
+            },
         },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ]
-      }
-    },
-    "/bookings/me": {
-      "get": {
-        "summary": "List your bookings",
-        "responses": {
-          "200": {
-            "description": "Success"
-          },
-          "400": {
-            "description": "Malformed JSON",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Sign in required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Not permitted",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict with current state",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Invalid input",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too many requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/bookings/{id}/cancel": {
-      "post": {
-        "summary": "Cancel your booking before it starts",
-        "responses": {
-          "200": {
-            "description": "Success"
-          },
-          "400": {
-            "description": "Malformed JSON",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Sign in required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Not permitted",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict with current state",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Invalid input",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too many requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
+      '/events/smart-search':
+        {
+          'get':
+            {
+              'summary': 'Extract filters with AI; falls back to keyword search',
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/SmartResults' } },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Malformed JSON',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Sign in required',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Not permitted',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Not found',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Conflict with current state',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Invalid input',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '429':
+                    {
+                      'description': 'Too many requests',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'parameters':
+                [
+                  {
+                    'name': 'q',
+                    'in': 'query',
+                    'required': true,
+                    'schema': { 'type': 'string', 'minLength': 1, 'maxLength': 200 },
+                  },
+                ],
+            },
         },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ]
-      }
-    },
-    "/health": {
-      "get": {
-        "summary": "Health check",
-        "responses": {
-          "200": {
-            "description": "Success"
-          },
-          "400": {
-            "description": "Malformed JSON",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Sign in required",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Not permitted",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict with current state",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Invalid input",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too many requests",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          }
+      '/events/{id}':
+        {
+          'put':
+            {
+              'summary': 'Edit event details (admin)',
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Event' } },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Malformed JSON',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Sign in required',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Not permitted',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Not found',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Conflict with current state',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Invalid input',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '429':
+                    {
+                      'description': 'Too many requests',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    {
+                      'application/json':
+                        { 'schema': { '$ref': '#/components/schemas/EventInput' } },
+                    },
+                },
+              'parameters':
+                [{ 'name': 'id', 'in': 'path', 'required': true, 'schema': { 'type': 'string' } }],
+            },
+          'delete':
+            {
+              'summary': 'Delete an event without booking history (admin)',
+              'responses':
+                {
+                  '204': { 'description': 'Success' },
+                  '400':
+                    {
+                      'description': 'Malformed JSON',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Sign in required',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Not permitted',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Not found',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Conflict with current state',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Invalid input',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '429':
+                    {
+                      'description': 'Too many requests',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'parameters':
+                [{ 'name': 'id', 'in': 'path', 'required': true, 'schema': { 'type': 'string' } }],
+            },
         },
-        "security": []
-      }
-    }
-  },
-  "components": {
-    "securitySchemes": {
-      "bearerAuth": {
-        "type": "http",
-        "scheme": "bearer",
-        "bearerFormat": "JWT"
-      }
+      '/events/{id}/book':
+        {
+          'post':
+            {
+              'summary': 'Book tickets atomically',
+              'responses':
+                {
+                  '201':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Booking' } },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Malformed JSON',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Sign in required',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Not permitted',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Not found',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Conflict with current state',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Invalid input',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '429':
+                    {
+                      'description': 'Too many requests',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    {
+                      'application/json':
+                        {
+                          'schema':
+                            {
+                              'type': 'object',
+                              'required': ['tickets'],
+                              'properties':
+                                {
+                                  'tickets':
+                                    { 'type': 'integer', 'minimum': 1, 'maximum': 1000000 },
+                                },
+                            },
+                        },
+                    },
+                },
+              'parameters':
+                [{ 'name': 'id', 'in': 'path', 'required': true, 'schema': { 'type': 'string' } }],
+            },
+        },
+      '/events/{id}/add-seats':
+        {
+          'post':
+            {
+              'summary': 'Add seats (admin)',
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Event' } },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Malformed JSON',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Sign in required',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Not permitted',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Not found',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Conflict with current state',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Invalid input',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '429':
+                    {
+                      'description': 'Too many requests',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    {
+                      'application/json':
+                        {
+                          'schema':
+                            {
+                              'type': 'object',
+                              'required': ['seats'],
+                              'properties':
+                                {
+                                  'seats': { 'type': 'integer', 'minimum': 1, 'maximum': 1000000 },
+                                },
+                            },
+                        },
+                    },
+                },
+              'parameters':
+                [{ 'name': 'id', 'in': 'path', 'required': true, 'schema': { 'type': 'string' } }],
+            },
+        },
+      '/bookings/me':
+        {
+          'get':
+            {
+              'summary': 'List your bookings',
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                {
+                                  'type': 'array',
+                                  'items': { '$ref': '#/components/schemas/Booking' },
+                                },
+                            },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Malformed JSON',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Sign in required',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Not permitted',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Not found',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Conflict with current state',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Invalid input',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '429':
+                    {
+                      'description': 'Too many requests',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+            },
+        },
+      '/bookings/{id}/cancel':
+        {
+          'post':
+            {
+              'summary': 'Cancel your booking before it starts',
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Booking' } },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Malformed JSON',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Sign in required',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Not permitted',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Not found',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Conflict with current state',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Invalid input',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '429':
+                    {
+                      'description': 'Too many requests',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'parameters':
+                [{ 'name': 'id', 'in': 'path', 'required': true, 'schema': { 'type': 'string' } }],
+            },
+        },
+      '/health':
+        {
+          'get':
+            {
+              'summary': 'Health check',
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                {
+                                  'type': 'object',
+                                  'properties': { 'status': { 'type': 'string', 'enum': ['ok'] } },
+                                },
+                            },
+                        },
+                    },
+                  '400':
+                    {
+                      'description': 'Malformed JSON',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '401':
+                    {
+                      'description': 'Sign in required',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '403':
+                    {
+                      'description': 'Not permitted',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '404':
+                    {
+                      'description': 'Not found',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '409':
+                    {
+                      'description': 'Conflict with current state',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '422':
+                    {
+                      'description': 'Invalid input',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                  '429':
+                    {
+                      'description': 'Too many requests',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/Error' } },
+                        },
+                    },
+                },
+              'security': [],
+            },
+        },
+      '/events/admin/all':
+        {
+          'get':
+            {
+              'summary': 'Paginate all events, including past events (admin)',
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            { 'schema': { '$ref': '#/components/schemas/EventPage' } },
+                        },
+                    },
+                  '401': { 'description': 'Sign in required' },
+                  '403': { 'description': 'Admin role required' },
+                },
+              'parameters':
+                [
+                  {
+                    'name': 'page',
+                    'in': 'query',
+                    'schema': { 'type': 'integer', 'default': 1, 'minimum': 1 },
+                  },
+                  {
+                    'name': 'limit',
+                    'in': 'query',
+                    'schema': { 'type': 'integer', 'default': 20, 'minimum': 1, 'maximum': 100 },
+                  },
+                ],
+            },
+        },
+      '/events/admin/stats':
+        {
+          'get':
+            {
+              'summary': 'Confirmed booking totals (admin)',
+              'responses':
+                {
+                  '200':
+                    {
+                      'description': 'Success',
+                      'content':
+                        {
+                          'application/json':
+                            {
+                              'schema':
+                                {
+                                  'type': 'object',
+                                  'properties':
+                                    {
+                                      'events': { 'type': 'integer' },
+                                      'ticketsSold': { 'type': 'integer' },
+                                      'revenue':
+                                        {
+                                          'type': 'number',
+                                          'description': 'Confirmed booking value in INR; no payments are collected',
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                    },
+                  '401': { 'description': 'Sign in required' },
+                  '403': { 'description': 'Admin role required' },
+                },
+            },
+        },
     },
-    "schemas": {
-      "EventInput": {
-        "type": "object",
-        "required": [
-          "code",
-          "name",
-          "venue",
-          "category",
-          "date",
-          "price",
-          "seatsAvailable"
-        ],
-        "additionalProperties": false,
-        "properties": {
-          "code": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9-]{3,20}$"
-          },
-          "name": {
-            "type": "string",
-            "maxLength": 120
-          },
-          "venue": {
-            "type": "string",
-            "maxLength": 160
-          },
-          "category": {
-            "type": "string",
-            "enum": [
-              "concert",
-              "conference",
-              "sports",
-              "theatre",
-              "festival"
-            ]
-          },
-          "date": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "price": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 100000,
-            "description": "INR, up to two decimal places"
-          },
-          "seatsAvailable": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 1000000,
-            "description": "Initial seats on create; ignored on PUT. Use add-seats to change inventory."
-          }
-        }
-      },
-      "Error": {
-        "type": "object",
-        "properties": {
-          "error": {
-            "type": "object",
-            "properties": {
-              "code": {
-                "type": "string"
-              },
-              "message": {
-                "type": "string"
-              }
-            }
-          }
-        }
-      }
-    }
-  }
+  'components':
+    {
+      'securitySchemes':
+        { 'bearerAuth': { 'type': 'http', 'scheme': 'bearer', 'bearerFormat': 'JWT' } },
+      'schemas':
+        {
+          'EventInput':
+            {
+              'type': 'object',
+              'required': ['code', 'name', 'venue', 'category', 'date', 'price', 'seatsAvailable'],
+              'additionalProperties': false,
+              'properties':
+                {
+                  'code': { 'type': 'string', 'pattern': '^[A-Za-z0-9-]{3,20}$' },
+                  'name': { 'type': 'string', 'maxLength': 120 },
+                  'venue': { 'type': 'string', 'maxLength': 160 },
+                  'category':
+                    {
+                      'type': 'string',
+                      'enum': ['concert', 'conference', 'sports', 'theatre', 'festival'],
+                    },
+                  'date': { 'type': 'string', 'format': 'date-time' },
+                  'price':
+                    {
+                      'type': 'number',
+                      'minimum': 0,
+                      'maximum': 100000,
+                      'description': 'INR, up to two decimal places',
+                    },
+                  'seatsAvailable':
+                    {
+                      'type': 'integer',
+                      'minimum': 0,
+                      'maximum': 1000000,
+                      'description': 'Initial seats on create; ignored on PUT. Use add-seats to change inventory.',
+                    },
+                },
+            },
+          'Error':
+            {
+              'type': 'object',
+              'properties':
+                {
+                  'error':
+                    {
+                      'type': 'object',
+                      'properties':
+                        { 'code': { 'type': 'string' }, 'message': { 'type': 'string' } },
+                    },
+                },
+            },
+          'Event':
+            {
+              'type': 'object',
+              'description': 'An event. API money is in rupees. Dates are ISO 8601 UTC.',
+              'properties':
+                {
+                  'id': { 'type': 'string' },
+                  'code': { 'type': 'string' },
+                  'name': { 'type': 'string' },
+                  'venue': { 'type': 'string' },
+                  'category':
+                    {
+                      'type': 'string',
+                      'enum': ['concert', 'conference', 'sports', 'theatre', 'festival'],
+                    },
+                  'date': { 'type': 'string', 'format': 'date-time' },
+                  'price': { 'type': 'number' },
+                  'seatsAvailable': { 'type': 'integer' },
+                  'capacity': { 'type': 'integer' },
+                },
+            },
+          'EventPage':
+            {
+              'type': 'object',
+              'properties':
+                {
+                  'items': { 'type': 'array', 'items': { '$ref': '#/components/schemas/Event' } },
+                  'total': { 'type': 'integer' },
+                  'page': { 'type': 'integer' },
+                  'limit': { 'type': 'integer' },
+                },
+            },
+          'Booking':
+            {
+              'type': 'object',
+              'description': 'The list endpoint also includes event. Money is the immutable booking-time snapshot.',
+              'properties':
+                {
+                  'id': { 'type': 'string' },
+                  'userId': { 'type': 'string' },
+                  'eventId': { 'type': 'string' },
+                  'tickets': { 'type': 'integer' },
+                  'unitPrice': { 'type': 'number' },
+                  'totalPrice': { 'type': 'number' },
+                  'createdAt': { 'type': 'string', 'format': 'date-time' },
+                  'status': { 'type': 'string', 'enum': ['CONFIRMED', 'CANCELLED'] },
+                  'event': { '$ref': '#/components/schemas/Event' },
+                },
+            },
+          'Session':
+            {
+              'type': 'object',
+              'properties':
+                {
+                  'token': { 'type': 'string' },
+                  'user':
+                    {
+                      'type': 'object',
+                      'properties':
+                        {
+                          'id': { 'type': 'string' },
+                          'name': { 'type': 'string' },
+                          'email': { 'type': 'string' },
+                          'role': { 'type': 'string', 'enum': ['USER', 'ADMIN'] },
+                        },
+                    },
+                },
+            },
+          'SmartResults':
+            {
+              'allOf':
+                [
+                  { '$ref': '#/components/schemas/EventPage' },
+                  {
+                    'type': 'object',
+                    'properties':
+                      {
+                        'filters': { 'type': 'object', 'additionalProperties': true },
+                        'fallback': { 'type': 'boolean' },
+                        'message':
+                          {
+                            'type': 'string',
+                            'description': 'Present when keyword fallback is used',
+                          },
+                      },
+                  },
+                ],
+            },
+        },
+    },
 }
