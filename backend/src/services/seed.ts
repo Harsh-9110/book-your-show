@@ -72,6 +72,9 @@ export async function seedDemo(
       },
     });
     // Refresh unbooked demos only; never rewrite a real attendee's event date.
-    await db.event.updateMany({where:{code,date:{lte:clock.now()},bookings:{none:{}}},data:{date}});
+    await db.event.updateMany({
+      where: { code, date: { lte: clock.now() }, bookings: { none: {} } },
+      data: { date },
+    });
   }
 }

@@ -93,14 +93,12 @@ export function createApp(options: { clock?: Clock; ai?: AiClient } = {}) {
     ),
   );
   app.use((_req, res) => {
-    res
-      .status(404)
-      .json({
-        error: {
-          code: 'NOT_FOUND',
-          message: 'This page or endpoint does not exist. Please check the address.',
-        },
-      });
+    res.status(404).json({
+      error: {
+        code: 'NOT_FOUND',
+        message: 'This page or endpoint does not exist. Please check the address.',
+      },
+    });
   });
   app.use(errors);
   return app;

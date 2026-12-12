@@ -61,7 +61,10 @@ describe('login', () => {
     },
   );
 });
-it('rejects passwords exceeding bcrypt’s 72-byte limit even when character count is short',async()=>{
- const r=await request(app).post('/api/auth/register').send({name:'Harsh',email:'unicode@example.com',password:'Aa1'+ '😀'.repeat(20)});
- expect(r.status).toBe(422);expect(await db.user.count()).toBe(0);
+it('rejects passwords exceeding bcrypt’s 72-byte limit even when character count is short', async () => {
+  const r = await request(app)
+    .post('/api/auth/register')
+    .send({ name: 'Harsh', email: 'unicode@example.com', password: 'Aa1' + '😀'.repeat(20) });
+  expect(r.status).toBe(422);
+  expect(await db.user.count()).toBe(0);
 });

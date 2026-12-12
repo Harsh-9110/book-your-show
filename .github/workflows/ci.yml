@@ -20,9 +20,9 @@ jobs:
       JWT_SECRET: ci-only-long-secret-not-for-production-123
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 0}
+        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v4
-        with: {node-version: 24, cache: npm}
+        with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npx prisma generate --schema backend/prisma/schema.prisma
       - run: npm run db:migrate
