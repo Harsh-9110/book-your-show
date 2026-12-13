@@ -16,6 +16,10 @@ These are screenshots of the running React app connected to the Express API and 
 | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | ![Mobile booking sheet](docs/screenshots/mobile-dark-booking-sheet.png) | ![Digital ticket with QR](docs/screenshots/desktop-light-digital-ticket.png) |
 
+Login Credentials:-
+Admin:     Userid- admin@example.com    ;    Password- Harsh@trivedi0911
+User:      UserId- student@example.com  ;    Password- Student@example123
+
 [All screenshots](docs/screenshots) include landing, login, discovery, booking, digital ticket, booking history, smart search and admin pages in desktop/mobile and light/dark modes.
 
 ## Features
