@@ -5,6 +5,7 @@ import { api } from '../lib/api';
 import { Event, EventPage, eventDate, money } from '../lib/types';
 import { Modal } from '../components/Modal';
 import { EventForm, EventInput } from '../components/EventForm';
+import { QrCameraScanner } from '../components/QrCameraScanner';
 export function Admin({ notify }: { notify: (message: string) => void }) {
   const cache = useQueryClient();
   const [page, setPage] = useState(1);
@@ -15,12 +16,12 @@ export function Admin({ notify }: { notify: (message: string) => void }) {
   const [reference, setReference] = useState('');
   const [checkinMessage, setCheckinMessage] = useState('');
   const [checkingIn, setCheckingIn] = useState(false);
-  async function checkIn() {
+  async function checkIn(value = reference) {
     setCheckingIn(true);
     setCheckinMessage('');
     try {
       const booking = await api<{ tickets: number; event: Event }>('/bookings/check-in', 'POST', {
-        reference: reference.trim(),
+        reference: value.trim(),
       });
       setCheckinMessage(
         `Checked in ${booking.tickets} ticket${booking.tickets === 1 ? '' : 's'} for ${booking.event.name}.`,
@@ -90,7 +91,8 @@ export function Admin({ notify }: { notify: (message: string) => void }) {
       >
         <h2>Check in tickets</h2>
         <p className="small muted">
-          Scan the ticket QR with a scanner that types its value, or enter the booking reference.
+          Scan with your camera, use a scanner that types the QR value, or enter the booking
+          reference.
         </p>
         <label>
           QR or booking reference
@@ -105,6 +107,13 @@ export function Admin({ notify }: { notify: (message: string) => void }) {
         <button className="button primary" disabled={checkingIn || !reference.trim()}>
           {checkingIn ? 'Checking in…' : 'Check in'}
         </button>
+        <QrCameraScanner
+          disabled={checkingIn}
+          onScan={(value) => {
+            setReference(value);
+            void checkIn(value);
+          }}
+        />
         {checkinMessage && <p role="status">{checkinMessage}</p>}
       </form>
       <div className="stats-strip">

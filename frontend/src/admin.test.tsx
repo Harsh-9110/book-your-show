@@ -81,6 +81,7 @@ it('edits details, adds seats and confirms deletion', async () => {
 });
 it('submits a ticket QR for admin check-in', async () => {
   const fetch = setup();
+  expect(screen.getByRole('button', { name: 'Scan QR with camera' })).toBeVisible();
   await userEvent.type(screen.getByLabelText('QR or booking reference'), 'BOOK-YOUR-SHOW:123');
   await userEvent.click(screen.getByRole('button', { name: 'Check in' }));
   expect(fetch).toHaveBeenCalledWith(

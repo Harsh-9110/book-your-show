@@ -1303,6 +1303,22 @@ input[aria-invalid='true'] {
 .checkin-form label {
   margin: 0;
 }
+.qr-camera {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+.qr-camera video {
+  width: min(100%, 480px);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #111;
+  border-radius: 12px;
+}
+.qr-camera .error-box {
+  margin: 0;
+}
 .stats-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

@@ -25,7 +25,7 @@ These are screenshots of the running React app connected to the Express API and 
 - Normalized unique event codes, immutable booking-time prices, strict whole-ticket validation and owner-only cancellation before an event starts.
 - **Concurrency safety:** a conditional PostgreSQL update reserves seats in a transaction. The integration race sends 20 simultaneous requests for five seats: exactly five succeed. Competing cancellations restore seats once.
 - **Retry-safe bookings:** a stable request key returns the original booking on repeat requests, including concurrent retries for the last seat.
-- **Admin check-in:** the QR reference checks in the whole booking once; cancelled and already-used tickets are rejected.
+- **Admin check-in:** scan a ticket QR with a camera or enter its reference to check in the whole booking once; cancelled and already-used tickets are rejected.
 - **Directions:** events with a complete address link to Google Maps.
 - **Safe smart search:** Ctrl/Cmd+K opens a natural-language search. Gemini can suggest validated filters only; failures fall back to keyword search with an explicit notice. Remove filter chips before applying them.
 - Ticket-stub cards, category artwork drawn in code, seat bars, low-availability labels, booking sheet, reference QR and `.ics` download.
