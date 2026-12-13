@@ -1,7 +1,7 @@
 import { QRCodeSVG } from 'qrcode.react';
 import { motion } from 'framer-motion';
 import { Check, CalendarPlus } from 'lucide-react';
-import { Booking, eventDate, money } from '../lib/types';
+import { Booking, eventDate, money, directionsUrl } from '../lib/types';
 import { calendarUrl } from '../lib/calendar';
 import { Modal } from './Modal';
 export function DigitalTicket({ booking: b, onClose }: { booking: Booking; onClose: () => void }) {
@@ -49,6 +49,16 @@ export function DigitalTicket({ booking: b, onClose }: { booking: Booking; onClo
         <CalendarPlus size={18} />
         Add to calendar
       </a>
+      {directionsUrl(b.event) && (
+        <a
+          className="button full"
+          href={directionsUrl(b.event)!}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Get directions
+        </a>
+      )}
       <p className="small muted booking-note">Calendar entry reserves an estimated two hours.</p>
     </Modal>
   );

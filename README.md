@@ -2,9 +2,9 @@
 
 **Good plans start here.** A full-stack event ticket booking kata for college concerts, conferences, sports, theatre and festivals.
 
-**Mela** means a gathering or fair. It is the design idea behind BOOK-YOUR-SHOW: make finding a campus event and booking a ticket feel welcoming, quick and clear. This is a working educational booking system. It does not collect payments or implement gate admission verification.
+**Mela** means a gathering or fair. It is the design idea behind BOOK-YOUR-SHOW: make finding a campus event and booking a ticket feel welcoming, quick and clear. This is a working educational booking system. It does not collect payments.
 
-**Live demo:** TODO(Harsh): deploy and paste the real frontend URL here.
+**Live demo:** https://book-your-show-gilt.vercel.app/ · **API:** https://book-your-show-oqqg.onrender.com/api/health
 
 ## A look inside
 
@@ -24,6 +24,9 @@ These are screenshots of the running React app connected to the Express API and 
 - Protected upcoming-event discovery, combined name/venue/category/date/price filters, pagination and sorting.
 - Normalized unique event codes, immutable booking-time prices, strict whole-ticket validation and owner-only cancellation before an event starts.
 - **Concurrency safety:** a conditional PostgreSQL update reserves seats in a transaction. The integration race sends 20 simultaneous requests for five seats: exactly five succeed. Competing cancellations restore seats once.
+- **Retry-safe bookings:** a stable request key returns the original booking on repeat requests, including concurrent retries for the last seat.
+- **Admin check-in:** the QR reference checks in the whole booking once; cancelled and already-used tickets are rejected.
+- **Directions:** events with a complete address link to Google Maps.
 - **Safe smart search:** Ctrl/Cmd+K opens a natural-language search. Gemini can suggest validated filters only; failures fall back to keyword search with an explicit notice. Remove filter chips before applying them.
 - Ticket-stub cards, category artwork drawn in code, seat bars, low-availability labels, booking sheet, reference QR and `.ics` download.
 - Light/dark mode follows the system until manually selected. Locally bundled fonts, reduced-motion support, focus containment, inert modal backgrounds and phone bottom navigation.
@@ -174,6 +177,7 @@ All `/api/events` and booking routes require `Authorization: Bearer <token>`. `/
 | PUT    | `/api/events/:id`                | Admin; edit details, preserving seat inventory  |
 | DELETE | `/api/events/:id`                | Admin; delete only without booking history      |
 | POST   | `/api/events/:id/book`           | Token; `{ "tickets": 2 }`                       |
+| POST   | `/api/bookings/check-in`         | Admin; `{ "reference": "BOOK-YOUR-SHOW:<id>" }` |
 | POST   | `/api/events/:id/add-seats`      | Admin; `{ "seats": 50 }`                        |
 | GET    | `/api/bookings/me`               | Token; own booking history                      |
 | POST   | `/api/bookings/:id/cancel`       | Owner; cancel before start                      |
@@ -185,6 +189,10 @@ All `/api/events` and booking routes require `Authorization: Bearer <token>`. `/
 Search parameters: `q` (name or venue), `name`, `venue`, `category`, `dateFrom`, `dateTo`, `minPrice`, `maxPrice`, `page`, `limit`, `sort=date|price|name`, `order=asc|desc`. Dates require an ISO timezone. Price bounds are rupees. Upcoming results exclude events starting at or before the injected current time. Defaults: page 1, limit 12; maximum limit 100. Admin listing defaults to 20.
 
 Event codes are trimmed, uppercased and restricted to 3–20 letters/numbers/hyphens. Prices are ₹0–₹100,000 with at most two decimals; initial seats are 0–1,000,000; booking quantities and each add-seat operation are 1–1,000,000. The server is authoritative for availability and totals. Booking status values are `CONFIRMED` and `CANCELLED`.
+
+New events can include a complete `address` for a Google Maps directions link. Existing events without an address do not show a link. Booking requests should send a stable `Idempotency-Key` header (16–128 letters, numbers, underscores or hyphens) across retries of the same event and ticket quantity. The first booking returns 201; a replay returns the original booking with 200. Reusing the key for different details returns 409. One QR represents the whole booking, and an admin check-in admits all tickets on it exactly once. Checked-in bookings cannot be cancelled.
+
+Gemini fallback details are logged server-side as `Smart search fallback`; inspect the provider status and message in the backend logs before changing `GEMINI_MODEL` or credentials. The live provider error cannot be determined from this repository alone.
 
 Errors share `{ "error": { "code": "...", "message": "..." } }`: 400 malformed JSON, 401 sign-in needed, 403 forbidden, 404 missing item, 409 state conflict, 422 invalid fields, 429 rate limit. Auth allows 30 requests per 15 minutes per IP; smart search allows 10 per minute per IP. The memory-based limiter is suitable for this single-instance demo; multiple API instances would need a shared rate-limit store.
 
@@ -230,7 +238,7 @@ These instructions are prepared for deployment; **deployment has not been perfor
 5. **Seed Neon once from your own machine.** Put the same Neon URLs and chosen seed credentials in your local, ignored `backend/.env`; run `npm run db:migrate` and `npm run seed`. This avoids requiring a paid Render shell. Restore your local development URLs afterwards. Do not run tests against Neon production. Re-seed only when wanted; already-booked event history is retained.
 6. **Import the same repository into Vercel** on a plan eligible for your personal assessment. Choose Vite, root directory **`frontend`**, and enable inclusion of files outside that root so npm can access the workspace lockfile. Set install command **`cd .. && npm ci`**, build command **`npm run build`**, output **`dist`**, and `VITE_API_URL=https://YOUR-ACTUAL-RENDER-HOST/api`. `frontend/vercel.json` rewrites SPA routes to `index.html`. Follow [Vercel's monorepo instructions](https://vercel.com/docs/monorepos) if the dashboard changes.
 7. **Complete CORS.** Copy the exact production Vercel origin into Render's `CORS_ORIGINS`, e.g. `https://YOUR-ACTUAL-PROJECT.vercel.app`. Redeploy/restart the backend after changing it. For a custom domain, add that exact origin too, separated by a comma. Preview URLs are not automatically trusted. Redeploy Vercel whenever its build-time API URL changes.
-8. **Verify the real deployment:** health returns `{"status":"ok"}`; a student can sign in and book; cancellation restores seats; admin controls work; an unauthorized request to `/api/events` gets 401; unknown CORS origins receive no allow-origin header; smart search either works or clearly reports fallback. Paste the actual live URL at the top of this README.
+8. **Verify the real deployment:** health returns `{"status":"ok"}`; a student can sign in and book; cancellation restores seats; admin controls work; an unauthorized request to `/api/events` gets 401; unknown CORS origins receive no allow-origin header; smart search either works or clearly reports fallback. After deploying these changes, also verify duplicate booking requests, check-in and directions on the live app.
 
 **Free-tier caveats:** [Render Free web services](https://render.com/docs/free) sleep after about 15 idle minutes and take about a minute to wake. Do **not** use Render's free Postgres for this submission: it expires after about 30 days. [Neon suspends idle compute and wakes automatically](https://neon.com/docs/introduction/scale-to-zero). Quotas still apply. These plans are appropriate for a demonstration, not a promise of production uptime. The UI waits with a wake-up banner and eventually offers retry if the server remains unavailable.
 

@@ -12,6 +12,7 @@ export const eventSchema = z
       .regex(/^[A-Z0-9-]{3,20}$/, 'Use 3–20 letters, numbers or hyphens'),
     name: z.string().trim().min(1).max(120),
     venue: z.string().trim().min(1).max(160),
+    address: z.string().trim().min(8).max(300).nullable().optional(),
     category: z.enum(categories),
     date: z.iso.datetime({ offset: true }),
     price: z

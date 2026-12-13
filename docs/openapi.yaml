@@ -885,6 +885,7 @@
           'post':
             {
               'summary': 'Book tickets atomically',
+              'description': 'Send a stable Idempotency-Key to make retries return the original booking without charging another seat. A replay returns HTTP 200.',
               'responses':
                 {
                   '201':
@@ -896,6 +897,7 @@
                             { 'schema': { '$ref': '#/components/schemas/Booking' } },
                         },
                     },
+                  '200': { 'description': 'Original booking returned for a repeated key' },
                   '400':
                     {
                       'description': 'Malformed JSON',
@@ -981,7 +983,15 @@
                     },
                 },
               'parameters':
-                [{ 'name': 'id', 'in': 'path', 'required': true, 'schema': { 'type': 'string' } }],
+                [
+                  { 'name': 'id', 'in': 'path', 'required': true, 'schema': { 'type': 'string' } },
+                  {
+                    'name': 'Idempotency-Key',
+                    'in': 'header',
+                    'required': false,
+                    'schema': { 'type': 'string', 'minLength': 16, 'maxLength': 128 },
+                  },
+                ],
             },
         },
       '/events/{id}/add-seats':
@@ -1259,6 +1269,44 @@
                 [{ 'name': 'id', 'in': 'path', 'required': true, 'schema': { 'type': 'string' } }],
             },
         },
+      '/bookings/check-in':
+        {
+          'post':
+            {
+              'summary': 'Check in a booking QR once (admin only)',
+              'requestBody':
+                {
+                  'required': true,
+                  'content':
+                    {
+                      'application/json':
+                        {
+                          'schema':
+                            {
+                              'type': 'object',
+                              'required': ['reference'],
+                              'properties':
+                                {
+                                  'reference':
+                                    {
+                                      'type': 'string',
+                                      'description': 'BOOK-YOUR-SHOW:<booking UUID> or the UUID',
+                                    },
+                                },
+                            },
+                        },
+                    },
+                },
+              'responses':
+                {
+                  '200': { 'description': 'Booking checked in' },
+                  '403': { 'description': 'Admin access required' },
+                  '404': { 'description': 'Booking not found' },
+                  '409': { 'description': 'Cancelled or already checked in' },
+                  '422': { 'description': 'Invalid QR reference' },
+                },
+            },
+        },
       '/health':
         {
           'get':
@@ -1435,6 +1483,14 @@
                   'code': { 'type': 'string', 'pattern': '^[A-Za-z0-9-]{3,20}$' },
                   'name': { 'type': 'string', 'maxLength': 120 },
                   'venue': { 'type': 'string', 'maxLength': 160 },
+                  'address':
+                    {
+                      'type': 'string',
+                      'nullable': true,
+                      'minLength': 8,
+                      'maxLength': 300,
+                      'description': 'Complete address used for Google Maps directions',
+                    },
                   'category':
                     {
                       'type': 'string',
@@ -1480,6 +1536,7 @@
                   'code': { 'type': 'string' },
                   'name': { 'type': 'string' },
                   'venue': { 'type': 'string' },
+                  'address': { 'type': 'string', 'nullable': true },
                   'category':
                     {
                       'type': 'string',
@@ -1516,6 +1573,7 @@
                   'totalPrice': { 'type': 'number' },
                   'createdAt': { 'type': 'string', 'format': 'date-time' },
                   'status': { 'type': 'string', 'enum': ['CONFIRMED', 'CANCELLED'] },
+                  'checkedInAt': { 'type': 'string', 'format': 'date-time', 'nullable': true },
                   'event': { '$ref': '#/components/schemas/Event' },
                 },
             },

@@ -15,13 +15,11 @@ const event = {
 };
 afterEach(() => vi.unstubAllGlobals());
 it('bounds the ticket stepper and confirms the live total', async () => {
-  const fetch = vi
-    .fn()
-    .mockResolvedValue({
-      ok: true,
-      status: 201,
-      json: async () => ({ id: 'B1', tickets: 2, totalPrice: 998 }),
-    });
+  const fetch = vi.fn().mockResolvedValue({
+    ok: true,
+    status: 201,
+    json: async () => ({ id: 'B1', tickets: 2, totalPrice: 998 }),
+  });
   vi.stubGlobal('fetch', fetch);
   const onSuccess = vi.fn();
   render(<BookingSheet event={event} onClose={vi.fn()} onSuccess={onSuccess} />);
@@ -37,22 +35,23 @@ it('bounds the ticket stepper and confirms the live total', async () => {
   expect(onSuccess).toHaveBeenCalledWith(expect.objectContaining({ id: 'B1', event }));
 });
 it('explains a booking conflict and keeps the sheet open', async () => {
-  vi.stubGlobal(
-    'fetch',
-    vi
-      .fn()
-      .mockResolvedValue({
-        ok: false,
-        status: 409,
-        json: async () => ({
-          error: { code: 'CONFLICT', message: 'Seats just changed. Please refresh and try again.' },
-        }),
-      }),
-  );
+  const fetch = vi.fn().mockResolvedValue({
+    ok: false,
+    status: 409,
+    json: async () => ({
+      error: { code: 'CONFLICT', message: 'Seats just changed. Please refresh and try again.' },
+    }),
+  });
+  vi.stubGlobal('fetch', fetch);
   render(<BookingSheet event={event} onClose={vi.fn()} onSuccess={vi.fn()} />);
   await userEvent.click(screen.getByRole('button', { name: /confirm booking/i }));
   expect(await screen.findByRole('alert')).toHaveTextContent('Seats just changed');
   expect(screen.getByRole('dialog')).toBeVisible();
+  await userEvent.click(screen.getByRole('button', { name: /confirm booking/i }));
+  const first = (fetch.mock.calls[0][1] as RequestInit).headers as Record<string, string>;
+  const second = (fetch.mock.calls[1][1] as RequestInit).headers as Record<string, string>;
+  expect(first['Idempotency-Key']).toMatch(/^[A-Za-z0-9_-]{16,128}$/);
+  expect(second['Idempotency-Key']).toBe(first['Idempotency-Key']);
 });
 it('closes with Escape and explains sold-out availability', async () => {
   const close = vi.fn();

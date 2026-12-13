@@ -12,6 +12,27 @@ export function Admin({ notify }: { notify: (message: string) => void }) {
   const [selected, setSelected] = useState<Event>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [reference, setReference] = useState('');
+  const [checkinMessage, setCheckinMessage] = useState('');
+  const [checkingIn, setCheckingIn] = useState(false);
+  async function checkIn() {
+    setCheckingIn(true);
+    setCheckinMessage('');
+    try {
+      const booking = await api<{ tickets: number; event: Event }>('/bookings/check-in', 'POST', {
+        reference: reference.trim(),
+      });
+      setCheckinMessage(
+        `Checked in ${booking.tickets} ticket${booking.tickets === 1 ? '' : 's'} for ${booking.event.name}.`,
+      );
+      setReference('');
+      await cache.invalidateQueries({ queryKey: ['bookings'] });
+    } catch (e) {
+      setCheckinMessage(e instanceof Error ? e.message : 'Check-in failed.');
+    } finally {
+      setCheckingIn(false);
+    }
+  }
   const events = useQuery({
     queryKey: ['admin', 'events', page],
     queryFn: () => api<EventPage>(`/events/admin/all?page=${page}&limit=20`),
@@ -60,6 +81,32 @@ export function Admin({ notify }: { notify: (message: string) => void }) {
           Add event
         </button>
       </div>
+      <form
+        className="checkin-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          void checkIn();
+        }}
+      >
+        <h2>Check in tickets</h2>
+        <p className="small muted">
+          Scan the ticket QR with a scanner that types its value, or enter the booking reference.
+        </p>
+        <label>
+          QR or booking reference
+          <input
+            aria-label="QR or booking reference"
+            value={reference}
+            onChange={(e) => setReference(e.target.value)}
+            autoComplete="off"
+            required
+          />
+        </label>
+        <button className="button primary" disabled={checkingIn || !reference.trim()}>
+          {checkingIn ? 'Checking in…' : 'Check in'}
+        </button>
+        {checkinMessage && <p role="status">{checkinMessage}</p>}
+      </form>
       <div className="stats-strip">
         {[
           [CalendarDays, 'Events', stats.data?.events],

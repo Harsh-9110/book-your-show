@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, MapPin } from 'lucide-react';
-import { Event, eventDate, money } from '../lib/types';
+import { Event, eventDate, money, directionsUrl } from '../lib/types';
 const symbols = { concert: '◎', conference: '⌘', sports: '◉', theatre: '◐', festival: '✷' };
 export function EventCard({ event, onBook }: { event: Event; onBook: (event: Event) => void }) {
   const started = new Date(event.date).getTime() <= Date.now();
@@ -26,6 +26,16 @@ export function EventCard({ event, onBook }: { event: Event; onBook: (event: Eve
           <MapPin size={14} />
           {event.venue}
         </p>
+        {directionsUrl(event) && (
+          <a
+            className="small"
+            href={directionsUrl(event)!}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get directions
+          </a>
+        )}
         <div
           className="seat-track"
           role="img"

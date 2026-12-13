@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Minus, Plus, Ticket, ArrowRight } from 'lucide-react';
 import { api } from '../lib/api';
 import { Event, Booking, money, eventDate } from '../lib/types';
@@ -15,6 +15,7 @@ export function BookingSheet({
   const [tickets, setTickets] = useState(1);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const requestKey = useRef('');
   const reason =
     new Date(event.date).getTime() <= Date.now()
       ? 'Event already started'
@@ -25,7 +26,16 @@ export function BookingSheet({
     setBusy(true);
     setError('');
     try {
-      const result = await api<Booking>(`/events/${event.id}/book`, 'POST', { tickets });
+      if (!requestKey.current)
+        requestKey.current =
+          globalThis.crypto?.randomUUID?.() ??
+          `booking-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      const result = await api<Booking>(
+        `/events/${event.id}/book`,
+        'POST',
+        { tickets },
+        { 'Idempotency-Key': requestKey.current },
+      );
       onSuccess({ ...result, event });
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Please try again.');
@@ -62,7 +72,10 @@ export function BookingSheet({
             className="icon-button"
             aria-label="Fewer tickets"
             disabled={tickets <= 1 || busy || !!reason}
-            onClick={() => setTickets((t) => t - 1)}
+            onClick={() => {
+              requestKey.current = '';
+              setTickets((t) => t - 1);
+            }}
           >
             <Minus size={16} />
           </button>
@@ -73,7 +86,10 @@ export function BookingSheet({
             className="icon-button"
             aria-label="More tickets"
             disabled={tickets >= event.seatsAvailable || busy || !!reason}
-            onClick={() => setTickets((t) => t + 1)}
+            onClick={() => {
+              requestKey.current = '';
+              setTickets((t) => t + 1);
+            }}
           >
             <Plus size={16} />
           </button>

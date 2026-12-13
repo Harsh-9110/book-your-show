@@ -25,12 +25,21 @@ const booking = {
   event,
 };
 it('displays the real reference, QR and calendar download', () => {
-  render(<DigitalTicket booking={booking} onClose={vi.fn()} />);
+  render(
+    <DigitalTicket
+      booking={{ ...booking, event: { ...event, address: '12 College Road, Bengaluru, India' } }}
+      onClose={vi.fn()}
+    />,
+  );
   expect(screen.getByText('abc-123')).toBeVisible();
   expect(screen.getByTitle('Booking reference QR code')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /add to calendar/i })).toHaveAttribute(
     'download',
     'book-your-show-abc-123.ics',
+  );
+  expect(screen.getByRole('link', { name: /get directions/i })).toHaveAttribute(
+    'href',
+    expect.stringContaining('destination=12%20College%20Road%2C%20Bengaluru%2C%20India'),
   );
 });
 it('exports UTC calendar times and escapes event text', () => {

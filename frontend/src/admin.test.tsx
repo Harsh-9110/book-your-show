@@ -15,18 +15,18 @@ const event = {
   capacity: 100,
 };
 function setup() {
-  const fetch = vi
-    .fn()
-    .mockImplementation(async (url: string, options: RequestInit) => ({
-      ok: true,
-      status: options.method === 'DELETE' ? 204 : 200,
-      json: async () =>
-        url.includes('/stats')
+  const fetch = vi.fn().mockImplementation(async (url: string, options: RequestInit) => ({
+    ok: true,
+    status: options.method === 'DELETE' ? 204 : 200,
+    json: async () =>
+      url.includes('/check-in')
+        ? { tickets: 2, event }
+        : url.includes('/stats')
           ? { events: 1, ticketsSold: 2, revenue: 998 }
           : url.includes('/all')
             ? { items: [event], total: 1, page: 1, limit: 20 }
             : event,
-    }));
+  }));
   vi.stubGlobal('fetch', fetch);
   render(
     <QueryClientProvider client={new QueryClient()}>
@@ -78,4 +78,14 @@ it('edits details, adds seats and confirms deletion', async () => {
     expect.stringContaining('/events/1'),
     expect.objectContaining({ method: 'DELETE' }),
   );
+});
+it('submits a ticket QR for admin check-in', async () => {
+  const fetch = setup();
+  await userEvent.type(screen.getByLabelText('QR or booking reference'), 'BOOK-YOUR-SHOW:123');
+  await userEvent.click(screen.getByRole('button', { name: 'Check in' }));
+  expect(fetch).toHaveBeenCalledWith(
+    expect.stringContaining('/bookings/check-in'),
+    expect.objectContaining({ method: 'POST', body: '{"reference":"BOOK-YOUR-SHOW:123"}' }),
+  );
+  expect(await screen.findByRole('status')).toHaveTextContent('Checked in 2 tickets');
 });

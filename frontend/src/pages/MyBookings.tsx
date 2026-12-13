@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { Ticket, CalendarPlus, ArrowUpRight } from 'lucide-react';
 import { api } from '../lib/api';
-import { Booking, eventDate, money } from '../lib/types';
+import { Booking, eventDate, money, directionsUrl } from '../lib/types';
 import { calendarUrl } from '../lib/calendar';
 import { Modal } from '../components/Modal';
 export function MyBookings({
@@ -82,7 +82,13 @@ export function MyBookings({
                 <div className="history-body">
                   <div className="row">
                     <span className={`status ${cancelled ? 'cancelled' : ''}`}>
-                      {cancelled ? 'Cancelled' : started ? 'Past event' : 'Confirmed'}
+                      {cancelled
+                        ? 'Cancelled'
+                        : b.checkedInAt
+                          ? 'Checked in'
+                          : started
+                            ? 'Past event'
+                            : 'Confirmed'}
                     </span>
                     <span className="small muted">
                       {b.tickets} {b.tickets === 1 ? 'ticket' : 'tickets'} · {money(b.totalPrice)}
@@ -107,11 +113,21 @@ export function MyBookings({
                           <CalendarPlus size={16} />
                           Add to calendar
                         </a>
+                        {directionsUrl(b.event) && (
+                          <a
+                            className="button"
+                            href={directionsUrl(b.event)!}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Get directions
+                          </a>
+                        )}
                       </>
                     )}
                     <button
                       className="text-button"
-                      disabled={cancelled || started}
+                      disabled={cancelled || started || !!b.checkedInAt}
                       onClick={() => {
                         setSelected(b);
                         setError('');
@@ -119,9 +135,11 @@ export function MyBookings({
                     >
                       {cancelled
                         ? 'Already cancelled'
-                        : started
-                          ? 'Event already started'
-                          : 'Cancel booking'}
+                        : b.checkedInAt
+                          ? 'Already checked in'
+                          : started
+                            ? 'Event already started'
+                            : 'Cancel booking'}
                     </button>
                   </div>
                 </div>

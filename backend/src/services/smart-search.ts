@@ -16,7 +16,13 @@ export class SmartSearchService {
       const filters = filterSchema.parse(await this.ai.parse(q, this.clock.now()));
       if (!Object.keys(filters).length) throw new Error('No useful filters');
       return { ...(await this.search.search(filters)), filters, fallback: false };
-    } catch {
+    } catch (error) {
+      const details = error instanceof Error ? error.message : String(error);
+      // Keep the provider diagnostic server-side; users still get a safe keyword fallback.
+      console.error('Smart search fallback', {
+        name: error instanceof Error ? error.name : 'Unknown',
+        message: details.slice(0, 500),
+      });
       const filters = { q };
       return {
         ...(await this.search.search(filters)),

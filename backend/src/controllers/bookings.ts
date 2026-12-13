@@ -9,8 +9,15 @@ export class BookingController {
     res.json(await this.service.cancel(String(req.params.id), res.locals.user.id));
   };
   book = async (req: Request, res: Response) => {
-    res
-      .status(201)
-      .json(await this.service.book(String(req.params.id), res.locals.user.id, req.body));
+    const result = await this.service.book(
+      String(req.params.id),
+      res.locals.user.id,
+      req.body,
+      req.header('Idempotency-Key'),
+    );
+    res.status(result.replayed ? 200 : 201).json(result.booking);
+  };
+  checkIn = async (req: Request, res: Response) => {
+    res.json(await this.service.checkIn(String(req.body?.reference || ''), res.locals.user.id));
   };
 }

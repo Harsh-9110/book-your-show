@@ -23,6 +23,7 @@ model Event {
   code           String    @unique
   name           String
   venue          String
+  address        String?
   category       String
   date           DateTime  @db.Timestamptz(3)
   pricePaise     Int
@@ -41,6 +42,10 @@ model Booking {
   totalPaise     BigInt
   createdAt      DateTime @db.Timestamptz(3)
   status         String   @default("CONFIRMED")
+  idempotencyKey String?
+  checkedInAt    DateTime? @db.Timestamptz(3)
+  checkedInBy    String?
 
   @@index([userId, createdAt])
+  @@unique([userId, idempotencyKey])
 }

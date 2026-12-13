@@ -26,3 +26,15 @@ it('rejects a missing key, missing text and invalid JSON for the caller to fall 
   generateContent.mockResolvedValue({ text: 'not JSON' });
   await expect(new GeminiClient('key').parse('music', new Date())).rejects.toThrow();
 });
+it('reports provider status and redacts the API key', async () => {
+  generateContent.mockRejectedValueOnce(
+    Object.assign(new Error('invalid fake-key'), { status: 429 }),
+  );
+  await expect(
+    new GeminiClient('fake-key', 'test-model').parse('music', new Date()),
+  ).rejects.toThrow('Gemini test-model failed (status 429): invalid [redacted]');
+  generateContent.mockRejectedValueOnce('offline');
+  await expect(new GeminiClient('fake-key').parse('music', new Date())).rejects.toThrow(
+    'status unknown): offline',
+  );
+});

@@ -14,6 +14,7 @@ export interface Event {
   code: string;
   name: string;
   venue: string;
+  address?: string | null;
   category: Category;
   date: string;
   price: number;
@@ -29,6 +30,7 @@ export interface Booking {
   totalPrice: number;
   createdAt: string;
   status: 'CONFIRMED' | 'CANCELLED';
+  checkedInAt?: string | null;
   event: Event;
 }
 export interface EventPage {
@@ -56,3 +58,7 @@ export const eventDate = (date: string) =>
     minute: '2-digit',
     timeZone: 'Asia/Kolkata',
   }).format(new Date(date));
+export const directionsUrl = (event: Event) =>
+  event.address
+    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(event.address)}`
+    : null;

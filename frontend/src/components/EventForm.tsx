@@ -40,6 +40,7 @@ export function EventForm({
       code: f.code.trim().toUpperCase(),
       name: f.name.trim(),
       venue: f.venue.trim(),
+      address: f.address.trim() || null,
       category: f.category as Event['category'],
       date: new Date(f.date).toISOString(),
       price: Number(f.price),
@@ -77,6 +78,9 @@ export function EventForm({
         {field('name', 'Event name', 'text', event?.name || '', { maxLength: 120 })}
         {field('code', 'Event code', 'text', event?.code || '', { maxLength: 20 })}
         {field('venue', 'Venue', 'text', event?.venue || '', { maxLength: 160 })}
+        {field('address', 'Full venue address (for directions)', 'text', event?.address || '', {
+          maxLength: 300,
+        })}
         <label>
           Category
           <select name="category" defaultValue={event?.category || 'concert'}>
