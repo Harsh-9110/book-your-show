@@ -4,11 +4,13 @@
 
 **Mela** means a gathering or fair. It is the design idea behind BOOK-YOUR-SHOW: make finding a campus event and booking a ticket feel welcoming, quick and clear. This is a working educational booking system. It does not collect payments.
 
-**Live demo:** https://book-your-show-gilt.vercel.app/ · **API:** https://book-your-show-oqqg.onrender.com/api/health
+**Live demo:** [book-your-show-gilt.vercel.app](https://book-your-show-gilt.vercel.app/) · **API health:** [Render API](https://book-your-show-oqqg.onrender.com/api/health) · **Source:** [GitHub](https://github.com/Harsh-9110/book-your-show)
 
 Login Credentials:-
 Admin:     Userid- admin@example.com    ;    Password- Harsh@trivedi0911
 User:      UserId- student@example.com  ;    Password- Student@example123
+
+Create a student account through the app to try booking. For an administrator review, share a temporary admin login with the assessor privately; do not publish its password in the README.
 
 ## A look inside
 
@@ -19,8 +21,6 @@ These are screenshots of the running React app connected to the Express API and 
 | Mobile, dark mode                                                       | Digital ticket                                                               |
 | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | ![Mobile booking sheet](docs/screenshots/mobile-dark-booking-sheet.png) | ![Digital ticket with QR](docs/screenshots/desktop-light-digital-ticket.png) |
-
-
 
 [All screenshots](docs/screenshots) include landing, login, discovery, booking, digital ticket, booking history, smart search and admin pages in desktop/mobile and light/dark modes.
 
@@ -75,13 +75,12 @@ Money uses integer **paise** in PostgreSQL. Booking totals use `BigInt`; respons
 
 ## Run locally
 
-Use **Node 24** (the verified version is in `.node-version`), npm and Git. Node 22 is also accepted by the package manifest, but the final local run used Node 24. Commands below use Bash; Windows users can use Git Bash and Docker Desktop.
+Use **Node 24** (see `.node-version`), npm, Git and PostgreSQL. Node 22 is also accepted by the package manifest. The commands below use Bash; on Windows, use Git Bash and Docker Desktop, or follow the PowerShell notes.
 
 ### 1. Get the code and dependencies
 
 ```bash
-# If you received the Git bundle, this preserves the entire history:
-git clone book-your-show.bundle book-your-show
+git clone https://github.com/Harsh-9110/book-your-show.git
 cd book-your-show
 npm ci
 cp backend/.env.example backend/.env
@@ -89,7 +88,7 @@ cp frontend/.env.example frontend/.env
 npx prisma generate --schema backend/prisma/schema.prisma
 ```
 
-If using GitHub, clone your actual repository URL instead of the bundle. Do not copy a source-only ZIP into a fresh Git history: the TDD commits are part of the submission.
+If using the submitted Git bundle instead, clone from that bundle. A source-only ZIP omits the TDD commit history.
 
 Set a random JWT secret in `backend/.env`; this command prints a suitable value:
 
@@ -148,7 +147,7 @@ npm run dev -w frontend
 
 Open **http://localhost:5173**. API health: **http://localhost:3001/api/health**. Swagger UI: **http://localhost:3001/api/docs/**.
 
-The seed uses the credentials in `backend/.env`. The example student is `student@example.com` / `StudentDemo123!`; the example admin password is `ReplaceAdmin123!`. Replace admin credentials before deployment. Re-running the seed does not overwrite existing passwords or roles. It refreshes stale demo event dates only when those events have no booking history.
+The seed uses the credentials in `backend/.env`. Replace the example passwords before using a public deployment. Re-running the seed does not overwrite existing passwords or roles. It refreshes stale demo event dates only when those events have no booking history.
 
 ### Environment variables
 
@@ -218,24 +217,24 @@ npm run report
 npm run verify
 ```
 
-`npm run report` executes both suites, respects the backend coverage gate and writes [docs/TEST_REPORT.md](docs/TEST_REPORT.md) from actual JSON results. It exits unsuccessfully if either suite or coverage gate fails. The backend enforces **90% lines and branches**. The report contains the measured counts, coverage and timestamps; no passing CI badge or deployment is claimed without a real run.
+`npm run report` executes both suites, respects the backend coverage gate and writes [docs/TEST_REPORT.md](docs/TEST_REPORT.md) from actual JSON results. It exits unsuccessfully if either suite or coverage gate fails. The backend enforces **90% lines and branches**.
 
-Latest recorded suite run (**2026-12-12T00:42:17.877Z**): **89 backend tests and 30 frontend tests passed**, with no failures or skips. Backend measured coverage: **100% lines, 100% branches**, excluding the process bootstrap as explained in the report. Lint, typecheck and both builds also passed. [Final verification logs](docs/verification) include a clean dependency install and an empty-database migration/compiled-server smoke check. These are local results, not a hosted deployment claim.
+Latest committed test report (**13 December 2026, 19:15 IST**): **95 backend tests and 34 frontend tests passed**, with no failures or skips. Backend coverage measured **99.45% lines and 97.1% branches**; frontend coverage measured **91.29% lines and 85.11% branches**. The report was generated before the final camera and favicon commits; the [latest GitHub Actions verification](https://github.com/Harsh-9110/book-your-show/actions/runs/49117469285) passed on the final pushed commit. [Verification logs](docs/verification) include the earlier clean dependency install and migration smoke check.
 
-For browser journeys and screenshots, first migrate/seed the **development** database. Set screenshot credentials to the actual seed values:
+For browser journeys and screenshots, first migrate/seed the **development** database. Set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `DEMO_EMAIL` and `DEMO_PASSWORD` in your shell to the actual seed values:
 
 ```bash
 npx playwright install chromium
-ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD=ReplaceAdmin123! DEMO_EMAIL=student@example.com DEMO_PASSWORD=StudentDemo123! npm run screenshots
+npm run screenshots
 ```
 
 This starts both servers, performs real sign-ins/bookings/cancellations, checks accessibility and captures 32 viewport screenshots. It creates real cancelled booking history in your development database. Run against demo data, not a production database. `npm run test:e2e` runs the same checks without replacing screenshots. A supported local Chromium binary can be supplied through `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` if the normal download is unavailable. Browser report: [docs/results/browser.json](docs/results/browser.json). Automated checks do not constitute WCAG certification.
 
-The Git history preserves test-first work, observed failures, passing implementations and refactors. Raw runs are in [docs/tdd](docs/tdd). [Development process notes](docs/DEVELOPMENT_PROCESS.md) disclose one mixed commit and explain failed attempts; the history has not been rewritten. Original, complete AI exports still need to be added to `prompts/` by Harsh.
+The Git history preserves test-first work, observed failures, passing implementations and refactors. Raw runs are in [docs/tdd](docs/tdd). [Development process notes](docs/DEVELOPMENT_PROCESS.md) disclose one mixed commit and explain failed attempts; the history has not been rewritten.
 
-## Free deployment: Neon + Render + Vercel
+## Deployment: Neon + Render + Vercel
 
-These instructions are prepared for deployment; **deployment has not been performed**. Use free plans within their current limits. Provider screens and limits can change.
+The public demo runs on Vercel (frontend), Render (API) and Neon (PostgreSQL). The steps below describe how to reproduce this setup. Hosting settings and plan limits can change.
 
 1. **Push the complete Git history.** Create an empty GitHub repository, add it as `origin`, and push `main`. Review the GitHub Actions run. The workflow starts a PostgreSQL service, migrates it, lints, typechecks, runs coverage-gated suites, builds both workspaces and uploads coverage artifacts.
 2. **Create a Neon Free Postgres project.** Choose a region near the Render service. In **Connect**, copy the pooled URL into `DATABASE_URL`, then turn pooling off and copy the direct URL into `DIRECT_URL`. Retain the SSL options supplied by Neon. The pooled hostname includes `-pooler`. [Neon recommends a direct connection for migrations](https://neon.com/docs/connect/connection-pooling).
@@ -244,11 +243,11 @@ These instructions are prepared for deployment; **deployment has not been perfor
 5. **Seed Neon once from your own machine.** Put the same Neon URLs and chosen seed credentials in your local, ignored `backend/.env`; run `npm run db:migrate` and `npm run seed`. This avoids requiring a paid Render shell. Restore your local development URLs afterwards. Do not run tests against Neon production. Re-seed only when wanted; already-booked event history is retained.
 6. **Import the same repository into Vercel** on a plan eligible for your personal assessment. Choose Vite, root directory **`frontend`**, and enable inclusion of files outside that root so npm can access the workspace lockfile. Set install command **`cd .. && npm ci`**, build command **`npm run build`**, output **`dist`**, and `VITE_API_URL=https://YOUR-ACTUAL-RENDER-HOST/api`. `frontend/vercel.json` rewrites SPA routes to `index.html`. Follow [Vercel's monorepo instructions](https://vercel.com/docs/monorepos) if the dashboard changes.
 7. **Complete CORS.** Copy the exact production Vercel origin into Render's `CORS_ORIGINS`, e.g. `https://YOUR-ACTUAL-PROJECT.vercel.app`. Redeploy/restart the backend after changing it. For a custom domain, add that exact origin too, separated by a comma. Preview URLs are not automatically trusted. Redeploy Vercel whenever its build-time API URL changes.
-8. **Verify the real deployment:** health returns `{"status":"ok"}`; a student can sign in and book; cancellation restores seats; admin controls work; an unauthorized request to `/api/events` gets 401; unknown CORS origins receive no allow-origin header; smart search either works or clearly reports fallback. After deploying these changes, also verify duplicate booking requests, check-in and directions on the live app.
+8. **Verify the deployment:** health returns `{"status":"ok"}`; a student can sign in and book; cancellation restores seats; admin controls work; an unauthorized request to `/api/events` gets 401; unknown CORS origins receive no allow-origin header. Check retry-safe booking, admin QR check-in, directions, and whether smart search uses Gemini or reports fallback.
 
-**Free-tier caveats:** [Render Free web services](https://render.com/docs/free) sleep after about 15 idle minutes and take about a minute to wake. Do **not** use Render's free Postgres for this submission: it expires after about 30 days. [Neon suspends idle compute and wakes automatically](https://neon.com/docs/introduction/scale-to-zero). Quotas still apply. These plans are appropriate for a demonstration, not a promise of production uptime. The UI waits with a wake-up banner and eventually offers retry if the server remains unavailable.
+The UI displays a wake-up banner when the API is slow to respond. Hosting quotas and availability are controlled by the providers.
 
-Google's current [Flash-Lite model page](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) and [pricing](https://aistudio.google.com/docs/pricing) list a free tier, subject to account eligibility and quotas. The model is configurable. No live Gemini request has been verified in this workspace; the SDK adapter and fallback are tested with fakes. Free-tier queries may be used by Google to improve its products; the search UI tells users to leave personal information out.
+The Gemini adapter is optional. A deployed smart-search attempt exposed a provider error caused by an eight-second request deadline; the configured deadline was increased to 15 seconds. The test suite uses fakes and does not make live Gemini requests. Provider failures are logged on the backend and shown as a keyword-search fallback in the UI.
 
 ## Design decisions
 
@@ -263,10 +262,10 @@ Google's current [Flash-Lite model page](https://aistudio.google.com/docs/models
 
 ## My AI Usage
 
-**Tools used:** OpenAI Codex in ChatGPT Work Mode assisted with this assessment. Google Gemini is the application's optional search provider; it was not used as an authoring assistant in this session.
+**Tools used:** OpenAI Codex in ChatGPT Work Mode assisted with this assessment. Google Gemini is the application's optional runtime search provider, not an authoring assistant for this project.
 
-**How AI was used:** Codex generated original tests and application code, ran commands against real PostgreSQL, inspected actual failures, implemented fixes, configured CI and deployment files, checked official provider documentation, wrote factual documentation, and captured/inspected browser screenshots. Backend AI tests use fakes. Codex also identified and fixed the demonstrated overselling race, Unicode password byte-limit issue and browser accessibility failures. Each commit includes the requested Codex co-author trailer and an AI contribution line. The public process notes disclose the mixed digital-ticket commit; no results or history were fabricated or rewritten.
+**How AI was used:** Codex helped write tests and application code, run commands against PostgreSQL, investigate failing tests and provider logs, improve booking concurrency and validation, configure CI and deployment, and prepare documentation and browser screenshots. I reviewed the resulting behavior through tests, logs, CI and the deployed app. AI-assisted commits include the required co-author trailer. The development process notes disclose a mixed test/implementation commit.
 
-**Session history:** TODO(Harsh): export every complete, unedited Codex/AI conversation into `prompts/` using the tool's original export format, or provide public share links. The short README in that folder is not a substitute for the required transcripts.
+**Session history:** `prompts/`
 
-**Personal reflection:** TODO(Harsh): write this in your own words
+**Personal reflection:** AI made it faster to turn requirements into tests and to investigate failures, but I still had to check what the code and the live service actually did. The Gemini fallback was a useful example: the server logs showed that the provider rejected an eight-second deadline, so the fix came from the observed error rather than a guess. I also learned that passing local tests is only part of the job; deployment logs, CI and the browser experience need separate checks. 
