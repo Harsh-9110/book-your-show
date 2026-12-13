@@ -7,7 +7,8 @@ export class GeminiClient implements AiClient {
   ) {}
   async parse(query: string, now: Date): Promise<unknown> {
     if (!this.key) throw new Error('Gemini is not configured');
-    const client = new GoogleGenAI({ apiKey: this.key, httpOptions: { timeout: 8000 } });
+    // Gemini rejects manually set deadlines shorter than 10 seconds.
+    const client = new GoogleGenAI({ apiKey: this.key, httpOptions: { timeout: 15000 } });
     let response;
     try {
       response = await client.models.generateContent({

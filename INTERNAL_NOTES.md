@@ -91,7 +91,7 @@ Imagine five chairs remain in a college auditorium. If twenty volunteers each lo
 - Keep auth tokens only in memory; refreshing requires another sign-in. Store only theme preference in localStorage. No refresh-token or password-reset service is implied.
 - Use 30 auth requests per 15 minutes and 10 smart searches per minute per IP. The memory limiter assumes one API instance; multiple instances need shared storage.
 - Use one trusted proxy hop for the Render-facing demo. Different infrastructure should review this setting before deployment.
-- Limit AI text to 200 characters, use an 8-second provider timeout, validate only allowed filters and give the model no action tools. Failed or empty structured output falls back to the same keyword search path.
+- Limit AI text to 200 characters, use a 15-second provider timeout (the live model rejected 8 seconds), validate only allowed filters and give the model no action tools. Failed or empty structured output falls back to the same keyword search path.
 - Keep optional Gemini credentials absent during tests and local screenshot runs. Actual Google model access and quotas remain unverified for the user's account.
 - Show a server wake banner after five seconds, with a final request timeout after 75 seconds. An expired API token returns the user to sign-in.
 - Estimate calendar duration as two hours because the assignment supplies no end time. QR contents are booking references; there is no admission scanner or anti-fraud credential.

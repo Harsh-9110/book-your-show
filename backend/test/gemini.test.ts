@@ -10,7 +10,9 @@ it('uses the official SDK with JSON output, configured model and UTC context', a
   expect(await client.parse('concerts this weekend', new Date('2030-01-01'))).toEqual({
     category: 'concert',
   });
-  expect(GoogleGenAI).toHaveBeenCalledWith(expect.objectContaining({ apiKey: 'fake-key' }));
+  expect(GoogleGenAI).toHaveBeenCalledWith(
+    expect.objectContaining({ apiKey: 'fake-key', httpOptions: { timeout: 15000 } }),
+  );
   expect(generateContent).toHaveBeenCalledWith(
     expect.objectContaining({
       model: 'test-flash-lite',
